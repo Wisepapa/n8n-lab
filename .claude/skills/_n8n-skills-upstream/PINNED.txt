@@ -1,0 +1,1 @@
+czlonkowski/n8n-skills @ ecdeca6f760b56bb1b11c0a7c961f11b69cb87d5 (2026-11-18), skills/ copied verbatim on 2026-11-30. Hooks not installed (need bash+jq). Update: re-clone, diff, copy.

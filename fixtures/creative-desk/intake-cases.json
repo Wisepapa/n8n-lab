@@ -1,0 +1,30 @@
+{
+  "path": "creative-request",
+  "authHeader": { "name": "X-Desk-Key", "env": "DESK_INTAKE_KEY" },
+  "reset": { "table": "creative_requests", "filter": { "filters": [{ "columnName": "client", "condition": "eq", "value": "Northwind Coffee" }] } },
+  "base": {
+    "client": "Northwind Coffee",
+    "title": "Winter launch: oat latte",
+    "deliverable": "social_post",
+    "deadline": "{{today+3}}",
+    "brief": "Three Instagram posts for the oat latte launch on 5 December. Warm, cosy, not twee. Target: students and young professionals in Toronto. Mention the 2-for-1 on launch day.",
+    "requested_by": "Maya@Northwind.example"
+  },
+  "cases": [
+    { "name": "happy path is queued", "body": {}, "expect": { "status": 202, "includes": "\"queued\"" } },
+    { "name": "exact repeat is recognised, not duplicated", "body": {}, "expect": { "status": 200, "includes": "already_received" } },
+    { "name": "same request, different case and spaces, is the same request", "body": { "client": "  northwind coffee ", "requested_by": "maya@northwind.example" }, "expect": { "status": 200, "includes": "already_received" } },
+    { "name": "sender's own request_id is queued", "body": { "request_id": "tally-8841", "title": "Holiday email" , "deliverable": "email" }, "expect": { "status": 202, "includes": "\"queued\"" } },
+    { "name": "repeat of that request_id is recognised", "body": { "request_id": "tally-8841", "title": "Holiday email (edited)", "deliverable": "email" }, "expect": { "status": 200, "includes": "already_received" } },
+    { "name": "missing client is rejected", "body": { "client": null }, "expect": { "status": 400, "includes": "validation_error" } },
+    { "name": "past deadline is rejected", "body": { "deadline": "{{today-1}}" }, "expect": { "status": 400, "includes": "validation_error" } },
+    { "name": "impossible date is rejected", "body": { "deadline": "2026-02-30" }, "expect": { "status": 400, "includes": "validation_error" } },
+    { "name": "unknown deliverable is rejected", "body": { "deliverable": "billboard" }, "expect": { "status": 400, "includes": "validation_error" } },
+    { "name": "brief too short is rejected", "body": { "brief": "Need posts" }, "expect": { "status": 400, "includes": "validation_error" } },
+    { "name": "brief over 5,000 characters is rejected", "body": { "brief": "{{repeat:x:5001}}" }, "expect": { "status": 400, "includes": "validation_error" } },
+    { "name": "bad requester email is rejected", "body": { "requested_by": "maya at northwind" }, "expect": { "status": 400, "includes": "validation_error" } },
+    { "name": "an array body is rejected", "rawBody": "[{\"client\":\"x\"}]", "expect": { "status": 400, "includes": "validation_error" } },
+    { "name": "missing key is refused", "auth": "none", "body": {}, "expect": { "status": 403 } },
+    { "name": "wrong key is refused", "auth": "wrong", "body": {}, "expect": { "status": 403 } }
+  ]
+}

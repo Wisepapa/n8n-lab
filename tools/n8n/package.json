@@ -1,0 +1,8 @@
+{
+  "name": "n8n-lab-runtime",
+  "private": true,
+  "description": "Pinned local n8n used as the test gate",
+  "dependencies": {
+    "n8n": "2.49.9"
+  }
+}

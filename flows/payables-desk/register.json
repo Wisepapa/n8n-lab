@@ -1,0 +1,1678 @@
+{
+  "name": "payables-register",
+  "nodes": [
+    {
+      "id": "a09fda85-f0c5-4837-8dfc-17a0cbab6c23",
+      "position": [
+        -700,
+        -360
+      ],
+      "name": "Note: register",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "width": 700,
+        "height": 300,
+        "content": "## Payables desk: the trusted-partner register\nWho we pay (`pd_suppliers`: verified IBAN, phone on file, status) and what we agreed to pay them (`pd_agreements`: fixed, cap or PO; amount, tolerance, dates, budget owner).\n\n**Four eyes.** A change (new supplier, new IBAN, new agreement) is stored as *pending*. Only a different person can approve it: the same person gets **403**. An IBAN change also needs `callback_confirmed: true`: the approver called the supplier on the number already on file, never one from the email that asked for the change (otherwise **422**).\n\nResubmitting the same change answers **200 already_submitted** (the change id is a SHA-256 of the body, or of `request_id`)."
+      }
+    },
+    {
+      "id": "36bfefca-ce16-478f-8ea3-915678f0ce99",
+      "position": [
+        0,
+        0
+      ],
+      "name": "Receive register change",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "webhookId": "9b0ed418-cab1-4fa7-8abd-7784f07c7a34",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pd-register-change",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "{{cred:Payables desk key}}",
+          "name": "Payables desk key"
+        }
+      }
+    },
+    {
+      "id": "4a8a7974-b63d-4a18-8185-243c3b640cfa",
+      "position": [
+        300,
+        0
+      ],
+      "name": "Valid change?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "e7b4a056-3df3-41ff-89ef-1ed7b36f7966",
+              "leftValue": "={{ ['new_supplier', 'iban_change', 'agreement'].includes($json.body.kind) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "cd0f1395-8ebb-4496-87e6-c389c6850412",
+              "leftValue": "={{ (typeof $json.body.submitted_by === 'string' && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test($json.body.submitted_by)) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "e9ffdafe-152b-4bdc-8d10-ada0a38bd3ee",
+              "leftValue": "={{ (typeof $json.body.vat_id === 'string' && /^[A-Z]{2}[0-9A-Z]{2,13}$/.test($json.body.vat_id.replace(/\\s+/g, '').toUpperCase())) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "0b1f061a-41ab-4593-8ab1-79408beecbd0",
+              "leftValue": "={{ (b => b.kind !== 'new_supplier' || (typeof b.legal_name === 'string' && b.legal_name.trim().length >= 2 && b.legal_name.length <= 140 && (() => { const s = String(b.iban ?? '').replace(/\\s+/g, '').toUpperCase(); if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$/.test(s)) return false; const r = (s.slice(4) + s.slice(0, 4)).split('').map(c => /[A-Z]/.test(c) ? String(c.charCodeAt(0) - 55) : c).join(''); return r.split('').reduce((m, d) => (m * 10 + Number(d)) % 97, 0) === 1; })() && typeof b.phone_on_file === 'string' && b.phone_on_file.trim().length >= 6 && Number.isInteger(b.payment_terms_days) && b.payment_terms_days >= 0 && b.payment_terms_days <= 120 && (typeof b.default_owner === 'string' && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(b.default_owner))))($json.body) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "8f52aeb5-0452-4c4f-82dc-e3392cceb79c",
+              "leftValue": "={{ (b => b.kind !== 'iban_change' || (() => { const s = String(b.iban ?? '').replace(/\\s+/g, '').toUpperCase(); if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$/.test(s)) return false; const r = (s.slice(4) + s.slice(0, 4)).split('').map(c => /[A-Z]/.test(c) ? String(c.charCodeAt(0) - 55) : c).join(''); return r.split('').reduce((m, d) => (m * 10 + Number(d)) % 97, 0) === 1; })())($json.body) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "7da68435-d608-458f-8a88-e9515b2fb6f3",
+              "leftValue": "={{ (b => b.kind !== 'agreement' || (typeof b.agreement_id === 'string' && b.agreement_id.length >= 3 && ['fixed', 'cap', 'po'].includes(b.agreement_kind) && (typeof b.amount === 'number' && Number.isFinite(b.amount)) && b.amount >= 0 && /^[A-Z]{3}$/.test(String(b.currency)) && (typeof b.tolerance_pct === 'number' && Number.isFinite(b.tolerance_pct)) && b.tolerance_pct >= 0 && b.tolerance_pct <= 50 && (typeof b.valid_from === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(b.valid_from) && DateTime.fromISO(b.valid_from).isValid) && (typeof b.valid_to === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(b.valid_to) && DateTime.fromISO(b.valid_to).isValid) && b.valid_from <= b.valid_to && (typeof b.budget_owner === 'string' && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(b.budget_owner)) && (b.agreement_kind !== 'cap' || ((typeof b.cap_total === 'number' && Number.isFinite(b.cap_total)) && b.cap_total > 0))))($json.body) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "4dfdd5ce-3731-4892-8de5-07875633bac2",
+      "position": [
+        600,
+        0
+      ],
+      "name": "Make change id",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "value": "={{ $json.body.request_id ? 'id:' + $json.body.request_id : JSON.stringify($json.body) }}",
+        "dataPropertyName": "change_id",
+        "encoding": "hex"
+      }
+    },
+    {
+      "id": "e208c39c-0df4-4485-8a8e-d3a8de299c34",
+      "position": [
+        900,
+        0
+      ],
+      "name": "Find change",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput",
+      "alwaysOutputData": true,
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_changes",
+          "cachedResultName": "pd_changes"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "change_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.change_id }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "16a00195-10da-41f2-8209-852ffff6de36",
+      "position": [
+        1200,
+        0
+      ],
+      "name": "Already submitted?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "aceed9be-52db-4079-8912-2a9c02ec3caf",
+              "leftValue": "={{ !!$json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "61b69b17-22f4-4acb-80fd-ee76054cc1c4",
+      "position": [
+        1500,
+        0
+      ],
+      "name": "Save pending change",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_changes",
+          "cachedResultName": "pd_changes"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "change_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Make change id').first().json.change_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "change_id": "={{ $('Make change id').first().json.change_id }}",
+            "kind": "={{ $('Receive register change').first().json.body.kind }}",
+            "vat_id": "={{ String($('Receive register change').first().json.body.vat_id ?? '').replace(/\\s+/g, '').toUpperCase() }}",
+            "payload": "={{ JSON.stringify($('Receive register change').first().json.body) }}",
+            "submitted_by": "={{ $('Receive register change').first().json.body.submitted_by.trim().toLowerCase() }}",
+            "status": "={{ 'pending' }}",
+            "callback_confirmed": "={{ false }}",
+            "submitted_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "change_id"
+          ],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "449117e9-cba2-4b16-86b6-30ec1fb1937d",
+      "position": [
+        1800,
+        0
+      ],
+      "name": "Audit change submitted",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_audit",
+          "cachedResultName": "pd_audit"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'register_change' }}",
+            "entity_id": "={{ $('Make change id').first().json.change_id }}",
+            "event": "={{ 'submitted' }}",
+            "from_status": "={{ '' }}",
+            "to_status": "={{ 'pending' }}",
+            "actor": "={{ $('Receive register change').first().json.body.submitted_by.trim().toLowerCase() }}",
+            "note": "={{ $('Receive register change').first().json.body.kind + ' for ' + String($('Receive register change').first().json.body.vat_id ?? '').replace(/\\s+/g, '').toUpperCase() }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "815a3d44-77fd-4527-854d-46a5bb523317",
+      "position": [
+        2100,
+        0
+      ],
+      "name": "Ask finance manager to decide",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_outbox",
+          "cachedResultName": "pd_outbox"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "recipient": "={{ 'finance.manager@halcyon.example' }}",
+            "text": "={{ 'Register change to decide: ' + $('Receive register change').first().json.body.kind + ' for ' + String($('Receive register change').first().json.body.vat_id ?? '').replace(/\\s+/g, '').toUpperCase() + ', submitted by ' + $('Receive register change').first().json.body.submitted_by + '. Change ' + $('Make change id').first().json.change_id.slice(0, 12) + '.' + ($('Receive register change').first().json.body.kind === 'iban_change' ? ' Before approving, call the supplier on the number already on file, never one from the email.' : '') }}",
+            "ref": "={{ 'change|' + $('Make change id').first().json.change_id }}",
+            "status": "={{ 'queued' }}",
+            "attempts": 0,
+            "created_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "a48116ea-3195-4689-8438-dd5c17cdbfa7",
+      "position": [
+        2400,
+        0
+      ],
+      "name": "Reply 202 pending",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'pending', change_id: $('Make change id').first().json.change_id }) }}",
+        "options": {
+          "responseCode": 202
+        }
+      }
+    },
+    {
+      "id": "3a137f19-eb4a-4067-8d91-c4a70337102e",
+      "position": [
+        1500,
+        190
+      ],
+      "name": "Reply 200 already submitted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'already_submitted', change_id: $json.change_id, current_status: $json.status }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "e31fc356-393a-4f95-8525-2021d3470e30",
+      "position": [
+        600,
+        190
+      ],
+      "name": "Reply 400 invalid change",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'validation_error', message: 'Missing or invalid fields for this kind of change.', kinds: ['new_supplier', 'iban_change', 'agreement'] }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "6ab33d11-b7d5-4594-8191-8c3911f6e6ee",
+      "position": [
+        0,
+        190
+      ],
+      "name": "Receive register decision",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "webhookId": "a27e0272-f335-4077-850a-ae01ec65b6bd",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pd-register-decision",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "{{cred:Payables desk key}}",
+          "name": "Payables desk key"
+        }
+      }
+    },
+    {
+      "id": "426a4319-6d28-4d38-815f-34c9404a8066",
+      "position": [
+        300,
+        190
+      ],
+      "name": "Valid register decision?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "02c11072-b643-4334-86b8-bbe9e4357df9",
+              "leftValue": "={{ typeof $json.body.change_id === 'string' && $json.body.change_id.length === 64 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "2fa91ed4-7649-4a35-8b77-530b9aa32833",
+              "leftValue": "={{ ['approve', 'refuse'].includes($json.body.decision) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "071fed28-a782-4ea9-8274-61d18fd9b09b",
+              "leftValue": "={{ (typeof $json.body.decided_by === 'string' && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test($json.body.decided_by)) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "9cf5eb15-a046-4151-8130-b034647af8e2",
+              "leftValue": "={{ $json.body.callback_confirmed === undefined || typeof $json.body.callback_confirmed === 'boolean' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "be627a79-857d-4c02-85b8-40a4dac91edf",
+      "position": [
+        600,
+        380
+      ],
+      "name": "Find change to decide",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput",
+      "alwaysOutputData": true,
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_changes",
+          "cachedResultName": "pd_changes"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "change_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.body.change_id }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2e431461-dbb2-41a5-8d5d-9899ac7a66e7",
+      "position": [
+        900,
+        190
+      ],
+      "name": "Change pending?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "a62741c2-100f-47e6-8f2d-3aca5a37db04",
+              "leftValue": "={{ !!$json.id && $json.status === 'pending' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a3fe15e5-45f8-4e1c-86dc-032683c8b201",
+      "position": [
+        1200,
+        190
+      ],
+      "name": "Second person?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "4745b114-9bc6-4131-898d-2cf610b62cec",
+              "leftValue": "={{ $('Receive register decision').first().json.body.decided_by.trim().toLowerCase() !== $json.submitted_by }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "5300a4c9-fb77-4d7b-8f72-bb52ad351cf2",
+      "position": [
+        1500,
+        380
+      ],
+      "name": "Refuse?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "2ec72bfe-15d5-4efc-8a31-b9706942f6f1",
+              "leftValue": "={{ $('Receive register decision').first().json.body.decision === 'refuse' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "3aaa9978-bd1c-4ccc-8367-cd709722e95e",
+      "position": [
+        1800,
+        190
+      ],
+      "name": "Call-back done?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "8e759efa-3487-48a4-8f95-e663da4c45c0",
+              "leftValue": "={{ $('Find change to decide').first().json.kind !== 'iban_change' || $('Receive register decision').first().json.body.callback_confirmed === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "82c4c675-1244-4100-8fba-bac388ea7634",
+      "position": [
+        2100,
+        190
+      ],
+      "name": "Which change?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "parameters": {
+        "mode": "rules",
+        "options": {},
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "e1688f78-3e17-45df-8e0f-0b047a10f597",
+                    "leftValue": "={{ $('Find change to decide').first().json.kind === 'new_supplier' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "new_supplier"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "311d34ae-9848-4ab3-8513-0019d0a72480",
+                    "leftValue": "={{ $('Find change to decide').first().json.kind === 'iban_change' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "iban_change"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "65d971bf-4497-48c7-88d3-ca7a3a37a6ed",
+                    "leftValue": "={{ $('Find change to decide').first().json.kind === 'agreement' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "agreement"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eaf001f6-06e8-479b-89a8-9329d0e1258d",
+      "position": [
+        2400,
+        190
+      ],
+      "name": "Add trusted supplier",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_suppliers",
+          "cachedResultName": "pd_suppliers"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "vat_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Find change to decide').first().json.vat_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "vat_id": "={{ $('Find change to decide').first().json.vat_id }}",
+            "legal_name": "={{ JSON.parse($('Find change to decide').first().json.payload).legal_name.trim() }}",
+            "iban": "={{ String(JSON.parse($('Find change to decide').first().json.payload).iban ?? '').replace(/\\s+/g, '').toUpperCase() }}",
+            "iban_verified_by": "={{ $('Receive register decision').first().json.body.decided_by.trim().toLowerCase() }}",
+            "iban_verified_at": "={{ $now.toISO() }}",
+            "phone_on_file": "={{ JSON.parse($('Find change to decide').first().json.payload).phone_on_file.trim() }}",
+            "status": "={{ 'trusted' }}",
+            "payment_terms_days": "={{ JSON.parse($('Find change to decide').first().json.payload).payment_terms_days }}",
+            "default_owner": "={{ JSON.parse($('Find change to decide').first().json.payload).default_owner.trim().toLowerCase() }}",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "vat_id"
+          ],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "3d8b5ff5-5c0f-4660-89fb-6e52446b413b",
+      "position": [
+        2400,
+        380
+      ],
+      "name": "Replace verified IBAN",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_suppliers",
+          "cachedResultName": "pd_suppliers"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "vat_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Find change to decide').first().json.vat_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "iban": "={{ String(JSON.parse($('Find change to decide').first().json.payload).iban ?? '').replace(/\\s+/g, '').toUpperCase() }}",
+            "iban_verified_by": "={{ $('Receive register decision').first().json.body.decided_by.trim().toLowerCase() }}",
+            "iban_verified_at": "={{ $now.toISO() }}",
+            "status": "={{ 'trusted' }}",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "4a00065a-b21f-44bd-8d06-3a0d5c034a0a",
+      "position": [
+        2400,
+        570
+      ],
+      "name": "Save agreement",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_agreements",
+          "cachedResultName": "pd_agreements"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "agreement_id",
+              "condition": "eq",
+              "keyValue": "={{ JSON.parse($('Find change to decide').first().json.payload).agreement_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "agreement_id": "={{ JSON.parse($('Find change to decide').first().json.payload).agreement_id }}",
+            "vat_id": "={{ $('Find change to decide').first().json.vat_id }}",
+            "kind": "={{ JSON.parse($('Find change to decide').first().json.payload).agreement_kind }}",
+            "description": "={{ String(JSON.parse($('Find change to decide').first().json.payload).description ?? '') }}",
+            "amount": "={{ JSON.parse($('Find change to decide').first().json.payload).amount }}",
+            "currency": "={{ JSON.parse($('Find change to decide').first().json.payload).currency }}",
+            "tolerance_pct": "={{ JSON.parse($('Find change to decide').first().json.payload).tolerance_pct }}",
+            "cap_total": "={{ JSON.parse($('Find change to decide').first().json.payload).cap_total ?? 0 }}",
+            "valid_from": "={{ JSON.parse($('Find change to decide').first().json.payload).valid_from }}",
+            "valid_to": "={{ JSON.parse($('Find change to decide').first().json.payload).valid_to }}",
+            "budget_owner": "={{ JSON.parse($('Find change to decide').first().json.payload).budget_owner.trim().toLowerCase() }}",
+            "cost_centre": "={{ String(JSON.parse($('Find change to decide').first().json.payload).cost_centre ?? '') }}",
+            "status": "={{ 'active' }}",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "agreement_id"
+          ],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "921daf39-950b-4082-88e5-29937f41cf84",
+      "position": [
+        2700,
+        0
+      ],
+      "name": "Mark change applied",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput",
+      "executeOnce": true,
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_changes",
+          "cachedResultName": "pd_changes"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "change_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Find change to decide').first().json.change_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "={{ 'applied' }}",
+            "decided_by": "={{ $('Receive register decision').first().json.body.decided_by.trim().toLowerCase() }}",
+            "decided_at": "={{ $now.toISO() }}",
+            "callback_confirmed": "={{ $('Receive register decision').first().json.body.callback_confirmed === true }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "141426c1-a499-4fd4-8ac8-d694f287130a",
+      "position": [
+        3000,
+        0
+      ],
+      "name": "Audit change applied",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput",
+      "executeOnce": true,
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_audit",
+          "cachedResultName": "pd_audit"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'register_change' }}",
+            "entity_id": "={{ $('Find change to decide').first().json.change_id }}",
+            "event": "={{ 'applied' }}",
+            "from_status": "={{ 'pending' }}",
+            "to_status": "={{ 'applied' }}",
+            "actor": "={{ $('Receive register decision').first().json.body.decided_by.trim().toLowerCase() }}",
+            "note": "={{ $('Find change to decide').first().json.kind + ' for ' + $('Find change to decide').first().json.vat_id + ' (submitted by ' + $('Find change to decide').first().json.submitted_by + ')' }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "542f9b20-05e3-4810-8f10-bfe1071f447a",
+      "position": [
+        3300,
+        0
+      ],
+      "name": "Reply 200 applied",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "executeOnce": true,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'applied', change_id: $('Find change to decide').first().json.change_id, kind: $('Find change to decide').first().json.kind }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "7a8647ce-090e-4f21-8cdb-7546a952a9d8",
+      "position": [
+        1800,
+        380
+      ],
+      "name": "Mark change refused",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_changes",
+          "cachedResultName": "pd_changes"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "change_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Find change to decide').first().json.change_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "={{ 'refused' }}",
+            "decided_by": "={{ $('Receive register decision').first().json.body.decided_by.trim().toLowerCase() }}",
+            "decided_at": "={{ $now.toISO() }}",
+            "reason": "={{ String($('Receive register decision').first().json.body.reason ?? '') }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "2ea03d42-48df-4996-8889-c0a6dc71d3d3",
+      "position": [
+        2100,
+        380
+      ],
+      "name": "Audit change refused",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_audit",
+          "cachedResultName": "pd_audit"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'register_change' }}",
+            "entity_id": "={{ $('Find change to decide').first().json.change_id }}",
+            "event": "={{ 'refused' }}",
+            "from_status": "={{ 'pending' }}",
+            "to_status": "={{ 'refused' }}",
+            "actor": "={{ $('Receive register decision').first().json.body.decided_by.trim().toLowerCase() }}",
+            "note": "={{ String($('Receive register decision').first().json.body.reason ?? '') }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "85426d57-69db-4ca7-899f-6f8842d6077e",
+      "position": [
+        2400,
+        760
+      ],
+      "name": "Reply 200 refused",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'refused', change_id: $('Find change to decide').first().json.change_id }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "18d9476b-8aba-49fb-822b-27f6d17ca83e",
+      "position": [
+        1500,
+        570
+      ],
+      "name": "Audit four-eyes refusal",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_audit",
+          "cachedResultName": "pd_audit"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'register_change' }}",
+            "entity_id": "={{ $('Find change to decide').first().json.change_id }}",
+            "event": "={{ 'four_eyes_refused' }}",
+            "from_status": "={{ 'pending' }}",
+            "to_status": "={{ 'pending' }}",
+            "actor": "={{ $('Receive register decision').first().json.body.decided_by.trim().toLowerCase() }}",
+            "note": "={{ 'the submitter tried to approve their own change' }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "eb9134c1-4bb8-4646-89b2-84fd463c07f1",
+      "position": [
+        1800,
+        570
+      ],
+      "name": "Reply 403 four eyes",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'four_eyes', message: 'The person who submitted a change cannot approve it. Ask a second person.' }) }}",
+        "options": {
+          "responseCode": 403
+        }
+      }
+    },
+    {
+      "id": "acb73070-3a19-4391-879a-58bb399bd4b9",
+      "position": [
+        2100,
+        570
+      ],
+      "name": "Reply 422 call back first",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'callback_required', message: 'Call the supplier on the number already on file, then approve with callback_confirmed: true.' }) }}",
+        "options": {
+          "responseCode": 422
+        }
+      }
+    },
+    {
+      "id": "3abcaa04-9757-4498-84b5-545d53a0fc6b",
+      "position": [
+        1200,
+        380
+      ],
+      "name": "Reply 409 not pending",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'not_pending', current_status: $json.status ?? 'not_found' }) }}",
+        "options": {
+          "responseCode": 409
+        }
+      }
+    },
+    {
+      "id": "e397fb79-e241-474c-8f01-900d73495cda",
+      "position": [
+        600,
+        570
+      ],
+      "name": "Reply 400 invalid decision",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'validation_error', expected: { change_id: '64 hex chars', decision: 'approve | refuse', decided_by: 'email', callback_confirmed: 'boolean, for IBAN changes' } }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "4a5873c4-31e4-4fdd-8047-dab9be83e425",
+      "position": [
+        0,
+        380
+      ],
+      "name": "Reply 500 storage failed",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'internal_error', message: 'Not stored. Retry with the same body; it will not be duplicated.' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receive register change": {
+      "main": [
+        [
+          {
+            "node": "Valid change?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid change?": {
+      "main": [
+        [
+          {
+            "node": "Make change id",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 400 invalid change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make change id": {
+      "main": [
+        [
+          {
+            "node": "Find change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find change": {
+      "main": [
+        [
+          {
+            "node": "Already submitted?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 500 storage failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Already submitted?": {
+      "main": [
+        [
+          {
+            "node": "Reply 200 already submitted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save pending change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save pending change": {
+      "main": [
+        [
+          {
+            "node": "Audit change submitted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 500 storage failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit change submitted": {
+      "main": [
+        [
+          {
+            "node": "Ask finance manager to decide",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 500 storage failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask finance manager to decide": {
+      "main": [
+        [
+          {
+            "node": "Reply 202 pending",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 500 storage failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive register decision": {
+      "main": [
+        [
+          {
+            "node": "Valid register decision?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid register decision?": {
+      "main": [
+        [
+          {
+            "node": "Find change to decide",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 400 invalid decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find change to decide": {
+      "main": [
+        [
+          {
+            "node": "Change pending?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 500 storage failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Change pending?": {
+      "main": [
+        [
+          {
+            "node": "Second person?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 409 not pending",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Second person?": {
+      "main": [
+        [
+          {
+            "node": "Refuse?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Audit four-eyes refusal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit four-eyes refusal": {
+      "main": [
+        [
+          {
+            "node": "Reply 403 four eyes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 500 storage failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Refuse?": {
+      "main": [
+        [
+          {
+            "node": "Mark change refused",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call-back done?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark change refused": {
+      "main": [
+        [
+          {
+            "node": "Audit change refused",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 500 storage failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit change refused": {
+      "main": [
+        [
+          {
+            "node": "Reply 200 refused",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 500 storage failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call-back done?": {
+      "main": [
+        [
+          {
+            "node": "Which change?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 422 call back first",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Which change?": {
+      "main": [
+        [
+          {
+            "node": "Add trusted supplier",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Replace verified IBAN",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save agreement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add trusted supplier": {
+      "main": [
+        [
+          {
+            "node": "Mark change applied",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 500 storage failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace verified IBAN": {
+      "main": [
+        [
+          {
+            "node": "Mark change applied",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 500 storage failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save agreement": {
+      "main": [
+        [
+          {
+            "node": "Mark change applied",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 500 storage failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark change applied": {
+      "main": [
+        [
+          {
+            "node": "Audit change applied",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 500 storage failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit change applied": {
+      "main": [
+        [
+          {
+            "node": "Reply 200 applied",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 500 storage failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Athens",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": true,
+    "errorWorkflow": "{{wf:payables-error-alert}}"
+  }
+}

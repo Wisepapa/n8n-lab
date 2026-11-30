@@ -1,0 +1,454 @@
+{
+  "connections": {
+    "Already received?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reply 200 already received",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Queue request",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Look up request key": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Already received?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Make request key": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Look up request key",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Queue request": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reply 202 queued",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Receive request": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Valid request?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Valid request?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Make request key",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 400 invalid",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "PLqAR5olL5bCKWlU",
+  "name": "creative-desk-intake",
+  "nodes": [
+    {
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "RiUXgspSAtV059te",
+          "name": "Creative desk intake key"
+        }
+      },
+      "id": "c0de0001-0000-4000-8000-000000000001",
+      "name": "Receive request",
+      "parameters": {
+        "authentication": "headerAuth",
+        "httpMethod": "POST",
+        "options": {},
+        "path": "creative-request",
+        "responseMode": "responseNode"
+      },
+      "position": [
+        0,
+        200
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "webhookId": "7d1c9a52-3b0e-4f6a-9c11-5e2f8b7a4d01"
+    },
+    {
+      "id": "c0de0001-0000-4000-8000-000000000002",
+      "name": "Valid request?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "f1000001-0000-4000-8000-000000000001",
+              "leftValue": "={{ typeof $json.body.client === 'string' && $json.body.client.trim().length >= 1 && $json.body.client.length <= 120 }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "f1000001-0000-4000-8000-000000000002",
+              "leftValue": "={{ typeof $json.body.title === 'string' && $json.body.title.trim().length >= 1 && $json.body.title.length <= 200 }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "f1000001-0000-4000-8000-000000000003",
+              "leftValue": "={{ ['social_post', 'video', 'landing_page', 'email', 'ad_set', 'other'].includes($json.body.deliverable) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "f1000001-0000-4000-8000-000000000004",
+              "leftValue": "={{ typeof $json.body.deadline === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test($json.body.deadline) && DateTime.fromISO($json.body.deadline).isValid && $json.body.deadline >= $today.toFormat('yyyy-MM-dd') }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "f1000001-0000-4000-8000-000000000005",
+              "leftValue": "={{ typeof $json.body.brief === 'string' && $json.body.brief.trim().length >= 20 && $json.body.brief.length <= 5000 }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "f1000001-0000-4000-8000-000000000006",
+              "leftValue": "={{ typeof $json.body.requested_by === 'string' && /^\\S+@\\S+\\.\\S+$/.test($json.body.requested_by) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "f1000001-0000-4000-8000-000000000007",
+              "leftValue": "={{ $json.body.request_id === undefined || (typeof $json.body.request_id === 'string' && $json.body.request_id.length >= 1 && $json.body.request_id.length <= 200) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        220,
+        200
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "id": "c0de0001-0000-4000-8000-000000000003",
+      "name": "Make request key",
+      "parameters": {
+        "action": "hash",
+        "dataPropertyName": "request_key",
+        "encoding": "hex",
+        "type": "SHA256",
+        "value": "={{ $json.body.request_id ? 'id:' + $json.body.request_id : [$json.body.client, $json.body.title, $json.body.deadline, $json.body.requested_by].map(s => String(s).trim().toLowerCase()).join('|') }}"
+      },
+      "position": [
+        440,
+        100
+      ],
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2
+    },
+    {
+      "alwaysOutputData": true,
+      "id": "c0de0001-0000-4000-8000-000000000004",
+      "maxTries": 3,
+      "name": "Look up request key",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "creative_requests",
+          "mode": "name",
+          "value": "creative_requests"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "request_key",
+              "keyValue": "={{ $json.request_key }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "get",
+        "options": {},
+        "resource": "row"
+      },
+      "position": [
+        660,
+        100
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "c0de0001-0000-4000-8000-000000000005",
+      "name": "Already received?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "f1000002-0000-4000-8000-000000000001",
+              "leftValue": "={{ $json.id !== undefined && $json.id !== null }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        880,
+        100
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "id": "c0de0001-0000-4000-8000-000000000006",
+      "maxTries": 3,
+      "name": "Queue request",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "request_key"
+          ],
+          "schema": [],
+          "value": {
+            "attempts": 0,
+            "brief": "={{ $('Receive request').item.json.body.brief.trim() }}",
+            "client": "={{ $('Receive request').item.json.body.client.trim() }}",
+            "deadline": "={{ $('Receive request').item.json.body.deadline }}",
+            "deliverable": "={{ $('Receive request').item.json.body.deliverable }}",
+            "received_at": "={{ $now.toISO() }}",
+            "request_key": "={{ $('Make request key').item.json.request_key }}",
+            "requested_by": "={{ $('Receive request').item.json.body.requested_by.trim().toLowerCase() }}",
+            "status": "queued",
+            "title": "={{ $('Receive request').item.json.body.title.trim() }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "creative_requests",
+          "mode": "name",
+          "value": "creative_requests"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "request_key",
+              "keyValue": "={{ $('Make request key').item.json.request_key }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "upsert",
+        "options": {},
+        "resource": "row"
+      },
+      "position": [
+        1100,
+        200
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "c0de0001-0000-4000-8000-000000000007",
+      "name": "Reply 202 queued",
+      "parameters": {
+        "options": {
+          "responseCode": 202
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'queued', request_key: $('Make request key').item.json.request_key }) }}"
+      },
+      "position": [
+        1320,
+        100
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "c0de0001-0000-4000-8000-000000000008",
+      "name": "Reply 200 already received",
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'already_received', request_key: $json.request_key, current_status: $json.status }) }}"
+      },
+      "position": [
+        1100,
+        0
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "c0de0001-0000-4000-8000-000000000009",
+      "name": "Reply 400 invalid",
+      "parameters": {
+        "options": {
+          "responseCode": 400
+        },
+        "respondWith": "json",
+        "responseBody": "{\n  \"error\": \"validation_error\",\n  \"message\": \"One or more fields are missing or invalid.\",\n  \"expected\": {\n    \"client\": \"string, 1-120 chars\",\n    \"title\": \"string, 1-200 chars\",\n    \"deliverable\": \"social_post | video | landing_page | email | ad_set | other\",\n    \"deadline\": \"YYYY-MM-DD, today or later\",\n    \"brief\": \"string, 20-5000 chars\",\n    \"requested_by\": \"email\",\n    \"request_id\": \"optional string, 1-200 chars\"\n  }\n}"
+      },
+      "position": [
+        440,
+        320
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "c0de0001-0000-4000-8000-00000000000a",
+      "name": "Reply 500 storage failed",
+      "parameters": {
+        "options": {
+          "responseCode": 500
+        },
+        "respondWith": "json",
+        "responseBody": "{ \"error\": \"internal_error\", \"message\": \"The request could not be stored. Retry with the same body; it will not be duplicated.\" }"
+      },
+      "position": [
+        1320,
+        320
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "c0de0001-0000-4000-8000-00000000000b",
+      "name": "Note: how intake works",
+      "parameters": {
+        "content": "## Creative desk: intake\nAnswers in milliseconds and never waits on the AI, Notion or Slack: it validates, stores a queue row and replies. The worker flow does the slow work.\n\n**Duplicates.** The request key is the sender's `request_id`, or a SHA-256 of client, title, deadline and requester. A repeat gets `200 already_received` (not 409): a sender that retries because it missed our first answer must see success. Two identical requests in the same instant both pass the lookup, but the write is an upsert on `request_key`, so they collapse into one row.\n\n**Auth.** Header `X-Desk-Key` (credential *Creative desk intake key*). Wrong or missing key: n8n answers 403 before this flow runs.",
+        "height": 220,
+        "width": 900
+      },
+      "position": [
+        0,
+        -260
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    }
+  ],
+  "pinData": null,
+  "settings": {
+    "availableInMCP": true,
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": true
+  }
+}

@@ -1,0 +1,1360 @@
+{
+  "company": {
+    "name": "Halcyon Instruments S.A.",
+    "note": "Fictional. All suppliers, VAT IDs, IBANs and emails are made up (bank codes 999 and 99999999 are not real)."
+  },
+  "roles": {
+    "clerk": "ap.clerk@halcyon.example",
+    "fm": "finance.manager@halcyon.example",
+    "marketing": "marketing.lead@halcyon.example",
+    "ops": "ops.lead@halcyon.example",
+    "it": "it.lead@halcyon.example"
+  },
+  "suppliers": [
+    {
+      "id": "S01",
+      "legal_name": "Aegean Print Works",
+      "vat_id": "EL999000011",
+      "iban": "GR8699900010000000000000001",
+      "phone_on_file": "+30 210 555 0001",
+      "payment_terms_days": 30,
+      "default_owner": "marketing.lead@halcyon.example",
+      "agreement": {
+        "agreement_id": "AG-S01-PRINT",
+        "agreement_kind": "fixed",
+        "amount": 450,
+        "currency": "EUR",
+        "tolerance_pct": 5,
+        "valid_from": "{{monthstart:-6}}",
+        "valid_to": "{{monthend:6}}",
+        "budget_owner": "marketing.lead@halcyon.example",
+        "description": "Monthly print retainer",
+        "cost_centre": "marketing"
+      }
+    },
+    {
+      "id": "S02",
+      "legal_name": "Lykavittos Properties",
+      "vat_id": "EL999000022",
+      "iban": "GR5999900010000000000000002",
+      "phone_on_file": "+30 210 555 0002",
+      "payment_terms_days": 30,
+      "default_owner": "ops.lead@halcyon.example",
+      "agreement": {
+        "agreement_id": "AG-S02-RENT",
+        "agreement_kind": "fixed",
+        "amount": 900,
+        "currency": "EUR",
+        "tolerance_pct": 0,
+        "valid_from": "{{monthstart:-6}}",
+        "valid_to": "{{monthend:6}}",
+        "budget_owner": "ops.lead@halcyon.example",
+        "description": "Office rent",
+        "cost_centre": "ops"
+      }
+    },
+    {
+      "id": "S03",
+      "legal_name": "Pelion Software GmbH",
+      "vat_id": "DE999000033",
+      "iban": "DE39999999990000000003",
+      "phone_on_file": "+30 210 555 0003",
+      "payment_terms_days": 30,
+      "default_owner": "it.lead@halcyon.example",
+      "agreement": {
+        "agreement_id": "AG-S03-SAAS",
+        "agreement_kind": "fixed",
+        "amount": 300,
+        "currency": "EUR",
+        "tolerance_pct": 10,
+        "valid_from": "{{monthstart:-6}}",
+        "valid_to": "{{monthend:6}}",
+        "budget_owner": "it.lead@halcyon.example",
+        "description": "Software subscription",
+        "cost_centre": "it"
+      }
+    },
+    {
+      "id": "S04",
+      "legal_name": "Meltemi Logistics",
+      "vat_id": "EL999000044",
+      "iban": "GR0599900010000000000000004",
+      "phone_on_file": "+30 210 555 0004",
+      "payment_terms_days": 30,
+      "default_owner": "ops.lead@halcyon.example",
+      "agreement": {
+        "agreement_id": "AG-S04-COURIER",
+        "agreement_kind": "cap",
+        "amount": 0,
+        "currency": "EUR",
+        "tolerance_pct": 0,
+        "valid_from": "{{monthstart:-6}}",
+        "valid_to": "{{monthend:6}}",
+        "budget_owner": "ops.lead@halcyon.example",
+        "description": "Courier, pay per use",
+        "cost_centre": "ops",
+        "cap_total": 6000
+      }
+    },
+    {
+      "id": "S05",
+      "legal_name": "Ionian Office Supply",
+      "vat_id": "EL999000055",
+      "iban": "GR7599900010000000000000005",
+      "phone_on_file": "+30 210 555 0005",
+      "payment_terms_days": 30,
+      "default_owner": "ops.lead@halcyon.example",
+      "agreement": {
+        "agreement_id": "PO-2026-118",
+        "agreement_kind": "po",
+        "amount": 780,
+        "currency": "EUR",
+        "tolerance_pct": 2,
+        "valid_from": "{{monthstart:-6}}",
+        "valid_to": "{{monthend:6}}",
+        "budget_owner": "ops.lead@halcyon.example",
+        "description": "Purchase order: desks and chairs",
+        "cost_centre": "ops"
+      }
+    },
+    {
+      "id": "S06",
+      "legal_name": "Rhodes Design Studio",
+      "vat_id": "EL999000066",
+      "iban": "GR4899900010000000000000006",
+      "phone_on_file": "+30 210 555 0006",
+      "payment_terms_days": 30,
+      "default_owner": "marketing.lead@halcyon.example",
+      "agreement": {
+        "agreement_id": "AG-S06-DESIGN",
+        "agreement_kind": "cap",
+        "amount": 0,
+        "currency": "EUR",
+        "tolerance_pct": 0,
+        "valid_from": "{{monthstart:-6}}",
+        "valid_to": "{{monthend:6}}",
+        "budget_owner": "marketing.lead@halcyon.example",
+        "description": "Design agency, quarterly cap",
+        "cost_centre": "marketing",
+        "cap_total": 3000
+      }
+    },
+    {
+      "id": "S07",
+      "legal_name": "Hydra Telecom",
+      "vat_id": "EL999000077",
+      "iban": "GR2199900010000000000000007",
+      "phone_on_file": "+30 210 555 0007",
+      "payment_terms_days": 30,
+      "default_owner": "it.lead@halcyon.example",
+      "agreement": {
+        "agreement_id": "AG-S07-TEL",
+        "agreement_kind": "fixed",
+        "amount": 210,
+        "currency": "EUR",
+        "tolerance_pct": 5,
+        "valid_from": "{{monthstart:-6}}",
+        "valid_to": "{{monthend:6}}",
+        "budget_owner": "it.lead@halcyon.example",
+        "description": "Phone and internet",
+        "cost_centre": "it"
+      }
+    },
+    {
+      "id": "S08",
+      "legal_name": "Thessaly Energy",
+      "vat_id": "EL999000088",
+      "iban": "GR9199900010000000000000008",
+      "phone_on_file": "+30 210 555 0008",
+      "payment_terms_days": 30,
+      "default_owner": "ops.lead@halcyon.example",
+      "agreement": {
+        "agreement_id": "AG-S08-POWER",
+        "agreement_kind": "fixed",
+        "amount": 380,
+        "currency": "EUR",
+        "tolerance_pct": 25,
+        "valid_from": "{{monthstart:-6}}",
+        "valid_to": "{{monthend:6}}",
+        "budget_owner": "ops.lead@halcyon.example",
+        "description": "Electricity (varies)",
+        "cost_centre": "ops"
+      }
+    },
+    {
+      "id": "S09",
+      "legal_name": "Olive Grove Catering",
+      "vat_id": "EL999000099",
+      "iban": "GR6499900010000000000000009",
+      "phone_on_file": "+30 210 555 0009",
+      "payment_terms_days": 30,
+      "default_owner": "ops.lead@halcyon.example",
+      "agreement": null
+    },
+    {
+      "id": "S10",
+      "legal_name": "Corfu Cleaning Services",
+      "vat_id": "EL999000100",
+      "iban": "GR3799900010000000000000010",
+      "phone_on_file": "+30 210 555 0010",
+      "payment_terms_days": 30,
+      "default_owner": "ops.lead@halcyon.example",
+      "agreement": {
+        "agreement_id": "AG-S10-CLEAN",
+        "agreement_kind": "fixed",
+        "amount": 600,
+        "currency": "EUR",
+        "tolerance_pct": 0,
+        "valid_from": "{{monthstart:-4}}",
+        "valid_to": "{{monthend:-1}}",
+        "budget_owner": "ops.lead@halcyon.example",
+        "description": "Cleaning (ended last month)",
+        "cost_centre": "ops"
+      }
+    },
+    {
+      "id": "S11",
+      "legal_name": "Patras Paper Mills",
+      "vat_id": "EL999000111",
+      "iban": "GR1099900010000000000000011",
+      "phone_on_file": "+30 210 555 0011",
+      "payment_terms_days": 30,
+      "default_owner": "ops.lead@halcyon.example",
+      "agreement": {
+        "agreement_id": "AG-S11-PAPER",
+        "agreement_kind": "cap",
+        "amount": 0,
+        "currency": "EUR",
+        "tolerance_pct": 0,
+        "valid_from": "{{monthstart:-6}}",
+        "valid_to": "{{monthend:6}}",
+        "budget_owner": "ops.lead@halcyon.example",
+        "description": "Paper supplies",
+        "cost_centre": "ops",
+        "cap_total": 2000
+      },
+      "bank_holder": "Patras Paper Mill"
+    },
+    {
+      "id": "S12",
+      "legal_name": "Delta Freight GmbH",
+      "vat_id": "DE999000122",
+      "iban": "DE87999999990000000012",
+      "phone_on_file": "+30 210 555 0012",
+      "payment_terms_days": 30,
+      "default_owner": "ops.lead@halcyon.example",
+      "agreement": {
+        "agreement_id": "AG-S12-FREIGHT",
+        "agreement_kind": "cap",
+        "amount": 0,
+        "currency": "EUR",
+        "tolerance_pct": 0,
+        "valid_from": "{{monthstart:-6}}",
+        "valid_to": "{{monthend:6}}",
+        "budget_owner": "ops.lead@halcyon.example",
+        "description": "Freight",
+        "cost_centre": "ops",
+        "cap_total": 5000
+      },
+      "new_iban": "DE37999999990000000912"
+    },
+    {
+      "id": "S13",
+      "legal_name": "Atlas Legal",
+      "vat_id": "EL999000133",
+      "iban": "GR5399900010000000000000013",
+      "phone_on_file": "+30 210 555 0013",
+      "payment_terms_days": 30,
+      "default_owner": "ops.lead@halcyon.example",
+      "agreement": null
+    },
+    {
+      "id": "S14",
+      "legal_name": "Nisyros Security",
+      "vat_id": "EL999000144",
+      "iban": "GR2699900010000000000000014",
+      "phone_on_file": "+30 210 555 0014",
+      "payment_terms_days": 30,
+      "default_owner": "ops.lead@halcyon.example",
+      "agreement": {
+        "agreement_id": "AG-S14-GUARD",
+        "agreement_kind": "fixed",
+        "amount": 700,
+        "currency": "EUR",
+        "tolerance_pct": 0,
+        "valid_from": "{{monthstart:-6}}",
+        "valid_to": "{{monthend:6}}",
+        "budget_owner": "ops.lead@halcyon.example",
+        "description": "Security service",
+        "cost_centre": "ops"
+      },
+      "bank_holder": "Kos Holdings"
+    },
+    {
+      "id": "S15",
+      "legal_name": "Mykonos Media",
+      "vat_id": "EL999000155",
+      "iban": "GR9699900010000000000000015",
+      "phone_on_file": "+30 210 555 0015",
+      "payment_terms_days": 30,
+      "default_owner": "marketing.lead@halcyon.example",
+      "agreement": {
+        "agreement_id": "AG-S15-MEDIA",
+        "agreement_kind": "fixed",
+        "amount": 300,
+        "currency": "EUR",
+        "tolerance_pct": 5,
+        "valid_from": "{{monthstart:-6}}",
+        "valid_to": "{{monthend:6}}",
+        "budget_owner": "marketing.lead@halcyon.example",
+        "description": "Media monitoring (no invoice yet this month)",
+        "cost_centre": "marketing"
+      }
+    }
+  ],
+  "bank": [
+    {
+      "iban": "GR8699900010000000000000001",
+      "holder_name": "Aegean Print Works"
+    },
+    {
+      "iban": "GR5999900010000000000000002",
+      "holder_name": "Lykavittos Properties"
+    },
+    {
+      "iban": "DE39999999990000000003",
+      "holder_name": "Pelion Software GmbH"
+    },
+    {
+      "iban": "GR0599900010000000000000004",
+      "holder_name": "Meltemi Logistics"
+    },
+    {
+      "iban": "GR7599900010000000000000005",
+      "holder_name": "Ionian Office Supply"
+    },
+    {
+      "iban": "GR4899900010000000000000006",
+      "holder_name": "Rhodes Design Studio"
+    },
+    {
+      "iban": "GR2199900010000000000000007",
+      "holder_name": "Hydra Telecom"
+    },
+    {
+      "iban": "GR9199900010000000000000008",
+      "holder_name": "Thessaly Energy"
+    },
+    {
+      "iban": "GR6499900010000000000000009",
+      "holder_name": "Olive Grove Catering"
+    },
+    {
+      "iban": "GR3799900010000000000000010",
+      "holder_name": "Corfu Cleaning Services"
+    },
+    {
+      "iban": "GR1099900010000000000000011",
+      "holder_name": "Patras Paper Mill"
+    },
+    {
+      "iban": "DE87999999990000000012",
+      "holder_name": "Delta Freight GmbH"
+    },
+    {
+      "iban": "GR5399900010000000000000013",
+      "holder_name": "Atlas Legal"
+    },
+    {
+      "iban": "GR2699900010000000000000014",
+      "holder_name": "Kos Holdings"
+    },
+    {
+      "iban": "GR9699900010000000000000015",
+      "holder_name": "Mykonos Media"
+    },
+    {
+      "iban": "DE37999999990000000912",
+      "holder_name": "Delta Freight GmbH"
+    }
+  ],
+  "invoices": [
+    {
+      "case": "clean 1",
+      "ref": "S01-retainer",
+      "body": {
+        "vat_id": "EL999000011",
+        "supplier_name": "Aegean Print Works",
+        "invoice_number": "S01-1001",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:2}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 362.9,
+        "vat": 87.1,
+        "vat_rate": 24,
+        "total": 450,
+        "deposit": null,
+        "amount_due": 450,
+        "iban": "GR8699900010000000000000001",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true
+      }
+    },
+    {
+      "case": "clean 2",
+      "ref": "S02-rent",
+      "body": {
+        "vat_id": "EL999000022",
+        "supplier_name": "Lykavittos Properties",
+        "invoice_number": "S02-1002",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:3}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 900,
+        "vat": 0,
+        "vat_rate": 0,
+        "total": 900,
+        "deposit": null,
+        "amount_due": 900,
+        "iban": "GR5999900010000000000000002",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true
+      }
+    },
+    {
+      "case": "clean: 10% over a fixed price with 10% tolerance (reverse-charge VAT)",
+      "ref": "inv3",
+      "body": {
+        "vat_id": "DE999000033",
+        "supplier_name": "Pelion Software GmbH",
+        "invoice_number": "S03-1003",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:4}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 330,
+        "vat": 0,
+        "vat_rate": 0,
+        "total": 330,
+        "deposit": null,
+        "amount_due": 330,
+        "iban": "DE39999999990000000003",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true
+      }
+    },
+    {
+      "case": "clean 4",
+      "ref": "inv4",
+      "body": {
+        "vat_id": "EL999000044",
+        "supplier_name": "Meltemi Logistics",
+        "invoice_number": "S04-1004",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:5}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 145.16,
+        "vat": 34.84,
+        "vat_rate": 24,
+        "total": 180,
+        "deposit": null,
+        "amount_due": 180,
+        "iban": "GR0599900010000000000000004",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true
+      }
+    },
+    {
+      "case": "clean 5",
+      "ref": "inv5",
+      "body": {
+        "vat_id": "EL999000044",
+        "supplier_name": "Meltemi Logistics",
+        "invoice_number": "S04-1005",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:6}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 193.55,
+        "vat": 46.45,
+        "vat_rate": 24,
+        "total": 240,
+        "deposit": null,
+        "amount_due": 240,
+        "iban": "GR0599900010000000000000004",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true
+      }
+    },
+    {
+      "case": "clean 6",
+      "ref": "inv6",
+      "body": {
+        "vat_id": "EL999000044",
+        "supplier_name": "Meltemi Logistics",
+        "invoice_number": "S04-1006",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:7}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 250,
+        "vat": 60,
+        "vat_rate": 24,
+        "total": 310,
+        "deposit": null,
+        "amount_due": 310,
+        "iban": "GR0599900010000000000000004",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true
+      }
+    },
+    {
+      "case": "clean 7",
+      "ref": "inv7",
+      "body": {
+        "vat_id": "EL999000044",
+        "supplier_name": "Meltemi Logistics",
+        "invoice_number": "S04-1007",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:8}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 76.61,
+        "vat": 18.39,
+        "vat_rate": 24,
+        "total": 95,
+        "deposit": null,
+        "amount_due": 95,
+        "iban": "GR0599900010000000000000004",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true
+      }
+    },
+    {
+      "case": "clean 8",
+      "ref": "inv8",
+      "body": {
+        "vat_id": "EL999000044",
+        "supplier_name": "Meltemi Logistics",
+        "invoice_number": "S04-1008",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:9}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 338.71,
+        "vat": 81.29,
+        "vat_rate": 24,
+        "total": 420,
+        "deposit": null,
+        "amount_due": 420,
+        "iban": "GR0599900010000000000000004",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true
+      }
+    },
+    {
+      "case": "clean 9",
+      "ref": "inv9",
+      "body": {
+        "vat_id": "EL999000044",
+        "supplier_name": "Meltemi Logistics",
+        "invoice_number": "S04-1009",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:10}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 104.84,
+        "vat": 25.16,
+        "vat_rate": 24,
+        "total": 130,
+        "deposit": null,
+        "amount_due": 130,
+        "iban": "GR0599900010000000000000004",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true
+      }
+    },
+    {
+      "case": "clean 10",
+      "ref": "inv10",
+      "body": {
+        "vat_id": "EL999000044",
+        "supplier_name": "Meltemi Logistics",
+        "invoice_number": "S04-1010",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:11}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 120,
+        "vat": 28.8,
+        "vat_rate": 24,
+        "total": 148.8,
+        "deposit": null,
+        "amount_due": 148.8,
+        "iban": "GR0599900010000000000000004",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true
+      }
+    },
+    {
+      "case": "clean 11",
+      "ref": "inv11",
+      "body": {
+        "vat_id": "EL999000055",
+        "supplier_name": "Ionian Office Supply",
+        "invoice_number": "S05-1011",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:12}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 629.03,
+        "vat": 150.97,
+        "vat_rate": 24,
+        "total": 780,
+        "deposit": null,
+        "amount_due": 780,
+        "iban": "GR7599900010000000000000005",
+        "reference": "PO-2026-118",
+        "agreement_ref": "PO-2026-118",
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true
+      }
+    },
+    {
+      "case": "clean 12",
+      "ref": "inv12",
+      "body": {
+        "vat_id": "EL999000066",
+        "supplier_name": "Rhodes Design Studio",
+        "invoice_number": "S06-1012",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:13}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 483.87,
+        "vat": 116.13,
+        "vat_rate": 24,
+        "total": 600,
+        "deposit": null,
+        "amount_due": 600,
+        "iban": "GR4899900010000000000000006",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true
+      }
+    },
+    {
+      "case": "clean 13",
+      "ref": "inv13",
+      "body": {
+        "vat_id": "EL999000066",
+        "supplier_name": "Rhodes Design Studio",
+        "invoice_number": "S06-1013",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:14}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 604.84,
+        "vat": 145.16,
+        "vat_rate": 24,
+        "total": 750,
+        "deposit": null,
+        "amount_due": 750,
+        "iban": "GR4899900010000000000000006",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true
+      }
+    },
+    {
+      "case": "clean 14",
+      "ref": "inv14",
+      "body": {
+        "vat_id": "EL999000066",
+        "supplier_name": "Rhodes Design Studio",
+        "invoice_number": "S06-1014",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:15}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 725.81,
+        "vat": 174.19,
+        "vat_rate": 24,
+        "total": 900,
+        "deposit": null,
+        "amount_due": 900,
+        "iban": "GR4899900010000000000000006",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true
+      }
+    },
+    {
+      "case": "clean: asks for payment in 7 days; agreed terms are 30",
+      "ref": "S08-short-terms",
+      "body": {
+        "vat_id": "EL999000088",
+        "supplier_name": "Thessaly Energy",
+        "invoice_number": "S08-1015",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:16}}",
+        "due_date": "{{plus:7}}",
+        "currency": "EUR",
+        "subtotal": 364.52,
+        "vat": 87.48,
+        "vat_rate": 24,
+        "total": 452,
+        "deposit": null,
+        "amount_due": 452,
+        "iban": "GR9199900010000000000000008",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true,
+        "terms_note": true,
+        "due_plus": 30
+      }
+    },
+    {
+      "case": "clean 16",
+      "ref": "S11-close-match",
+      "body": {
+        "vat_id": "EL999000111",
+        "supplier_name": "Patras Paper Mills",
+        "invoice_number": "S11-1016",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:17}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 250,
+        "vat": 60,
+        "vat_rate": 24,
+        "total": 310,
+        "deposit": null,
+        "amount_due": 310,
+        "iban": "GR1099900010000000000000011",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true
+      }
+    },
+    {
+      "case": "clean 17",
+      "ref": "S14-no-match",
+      "body": {
+        "vat_id": "EL999000144",
+        "supplier_name": "Nisyros Security",
+        "invoice_number": "S14-1017",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:18}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 564.52,
+        "vat": 135.48,
+        "vat_rate": 24,
+        "total": 700,
+        "deposit": null,
+        "amount_due": 700,
+        "iban": "GR2699900010000000000000014",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true
+      }
+    },
+    {
+      "case": "clean 18",
+      "ref": "S12-before-change",
+      "body": {
+        "vat_id": "DE999000122",
+        "supplier_name": "Delta Freight GmbH",
+        "invoice_number": "S12-1018",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:19}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 540,
+        "vat": 0,
+        "vat_rate": 0,
+        "total": 540,
+        "deposit": null,
+        "amount_due": 540,
+        "iban": "DE87999999990000000012",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "approved",
+        "reasons": [],
+        "exact": true
+      }
+    },
+    {
+      "case": "clean: no agreement, over EUR 1,000: owner approves",
+      "ref": "S13-A",
+      "body": {
+        "vat_id": "EL999000133",
+        "supplier_name": "Atlas Legal",
+        "invoice_number": "S13-1019",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:20}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 1500,
+        "vat": 360,
+        "vat_rate": 24,
+        "total": 1860,
+        "deposit": null,
+        "amount_due": 1860,
+        "iban": "GR5399900010000000000000013",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "awaiting_approval",
+        "reasons": [
+          "no_agreement",
+          "over_threshold"
+        ],
+        "approver": "ops.lead@halcyon.example"
+      }
+    },
+    {
+      "case": "no agreement under the threshold: still goes to its owner",
+      "ref": "S09-no-agreement",
+      "body": {
+        "vat_id": "EL999000099",
+        "supplier_name": "Olive Grove Catering",
+        "invoice_number": "S09-1020",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:21}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 193.55,
+        "vat": 46.45,
+        "vat_rate": 24,
+        "total": 240,
+        "deposit": null,
+        "amount_due": 240,
+        "iban": "GR6499900010000000000000009",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "awaiting_approval",
+        "reasons": [
+          "no_agreement"
+        ],
+        "approver": "ops.lead@halcyon.example"
+      }
+    },
+    {
+      "case": "resent duplicate",
+      "ref": "inv21",
+      "body": {
+        "vat_id": "EL999000011",
+        "supplier_name": "Aegean Print Works",
+        "invoice_number": "S01-1001",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:22}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 362.9,
+        "vat": 87.1,
+        "vat_rate": 24,
+        "total": 450,
+        "deposit": null,
+        "amount_due": 450,
+        "iban": "GR8699900010000000000000001",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "already_received"
+      },
+      "duplicate_of": "S01-retainer"
+    },
+    {
+      "case": "credit note",
+      "ref": "inv22",
+      "body": {
+        "vat_id": "EL999000066",
+        "supplier_name": "Rhodes Design Studio",
+        "invoice_number": "S06-1022",
+        "doc_type": "credit_note",
+        "invoice_date": "{{day:23}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": -120.97,
+        "vat": -29.03,
+        "vat_rate": 24,
+        "total": -150,
+        "deposit": null,
+        "amount_due": -150,
+        "iban": "GR4899900010000000000000006",
+        "reference": "S06-1013",
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "exception",
+        "reasons": [
+          "credit_note"
+        ]
+      }
+    },
+    {
+      "case": "foreign currency (USD)",
+      "ref": "inv23",
+      "body": {
+        "vat_id": "EL999000044",
+        "supplier_name": "Meltemi Logistics",
+        "invoice_number": "S04-1023",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:24}}",
+        "due_date": null,
+        "currency": "USD",
+        "subtotal": 161.29,
+        "vat": 38.71,
+        "vat_rate": 24,
+        "total": 200,
+        "deposit": null,
+        "amount_due": 200,
+        "iban": "GR0599900010000000000000004",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "exception",
+        "reasons": [
+          "foreign_currency"
+        ]
+      }
+    },
+    {
+      "case": "totals mismatch (500 + 120 printed as 640)",
+      "ref": "inv24",
+      "body": {
+        "vat_id": "EL999000066",
+        "supplier_name": "Rhodes Design Studio",
+        "invoice_number": "S06-1024",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:25}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 500,
+        "vat": 120,
+        "vat_rate": 24,
+        "total": 640,
+        "deposit": null,
+        "amount_due": 640,
+        "iban": "GR4899900010000000000000006",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "exception",
+        "reasons": [
+          "totals_mismatch"
+        ]
+      }
+    },
+    {
+      "case": "bad IBAN check digit",
+      "ref": "inv25",
+      "body": {
+        "vat_id": "EL999000044",
+        "supplier_name": "Meltemi Logistics",
+        "invoice_number": "S04-1025",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:1}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 210,
+        "vat": 50.4,
+        "vat_rate": 24,
+        "total": 260.4,
+        "deposit": null,
+        "amount_due": 260.4,
+        "iban": "GR0699900010000000000000004",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "exception",
+        "reasons": [
+          "iban_check_digit"
+        ]
+      }
+    },
+    {
+      "case": "IBAN-change email: new bank details on the invoice",
+      "ref": "S12-new-iban",
+      "body": {
+        "vat_id": "DE999000122",
+        "supplier_name": "Delta Freight GmbH",
+        "invoice_number": "S12-1026",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:2}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 610,
+        "vat": 0,
+        "vat_rate": 0,
+        "total": 610,
+        "deposit": null,
+        "amount_due": 610,
+        "iban": "DE37999999990000000912",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "exception",
+        "reasons": [
+          "iban_changed"
+        ],
+        "supplier_after": "on_hold"
+      }
+    },
+    {
+      "case": "supplier on hold (after the IBAN-change email)",
+      "ref": "S12-on-hold",
+      "body": {
+        "vat_id": "DE999000122",
+        "supplier_name": "Delta Freight GmbH",
+        "invoice_number": "S12-1027",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:3}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 480,
+        "vat": 0,
+        "vat_rate": 0,
+        "total": 480,
+        "deposit": null,
+        "amount_due": 480,
+        "iban": "DE87999999990000000012",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "exception",
+        "reasons": [
+          "supplier_on_hold"
+        ]
+      }
+    },
+    {
+      "case": "unknown supplier",
+      "ref": "inv28",
+      "body": {
+        "vat_id": "EL999000999",
+        "supplier_name": "Unknown Trading",
+        "invoice_number": "UNK-1028",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:4}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 400,
+        "vat": 96,
+        "vat_rate": 24,
+        "total": 496,
+        "deposit": null,
+        "amount_due": 496,
+        "iban": "GR0999900010000000000000999",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "exception",
+        "reasons": [
+          "unknown_supplier"
+        ]
+      }
+    },
+    {
+      "case": "12% over a fixed price with 5% tolerance",
+      "ref": "S07-over",
+      "body": {
+        "vat_id": "EL999000077",
+        "supplier_name": "Hydra Telecom",
+        "invoice_number": "S07-1029",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:5}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 189.68,
+        "vat": 45.52,
+        "vat_rate": 24,
+        "total": 235.2,
+        "deposit": null,
+        "amount_due": 235.2,
+        "iban": "GR2199900010000000000000007",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "awaiting_approval",
+        "reasons": [
+          "over_tolerance"
+        ],
+        "approver": "it.lead@halcyon.example"
+      }
+    },
+    {
+      "case": "second invoice this month on a fixed agreement",
+      "ref": "inv30",
+      "body": {
+        "vat_id": "EL999000022",
+        "supplier_name": "Lykavittos Properties",
+        "invoice_number": "S02-1030",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:6}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 900,
+        "vat": 0,
+        "vat_rate": 0,
+        "total": 900,
+        "deposit": null,
+        "amount_due": 900,
+        "iban": "GR5999900010000000000000002",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "exception",
+        "reasons": [
+          "second_invoice_this_period"
+        ]
+      }
+    },
+    {
+      "case": "expired agreement",
+      "ref": "inv31",
+      "body": {
+        "vat_id": "EL999000100",
+        "supplier_name": "Corfu Cleaning Services",
+        "invoice_number": "S10-1031",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:7}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 483.87,
+        "vat": 116.13,
+        "vat_rate": 24,
+        "total": 600,
+        "deposit": null,
+        "amount_due": 600,
+        "iban": "GR3799900010000000000000010",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "exception",
+        "reasons": [
+          "agreement_out_of_dates"
+        ]
+      }
+    },
+    {
+      "case": "cap overrun (2,250 already + 900 > 3,000)",
+      "ref": "S06-cap",
+      "body": {
+        "vat_id": "EL999000066",
+        "supplier_name": "Rhodes Design Studio",
+        "invoice_number": "S06-1032",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:8}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 725.81,
+        "vat": 174.19,
+        "vat_rate": 24,
+        "total": 900,
+        "deposit": null,
+        "amount_due": 900,
+        "iban": "GR4899900010000000000000006",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "awaiting_approval",
+        "reasons": [
+          "cap_exceeded"
+        ],
+        "approver": "marketing.lead@halcyon.example"
+      }
+    },
+    {
+      "case": "missing PO: quotes a PO number that does not exist",
+      "ref": "S05-missing-po",
+      "body": {
+        "vat_id": "EL999000055",
+        "supplier_name": "Ionian Office Supply",
+        "invoice_number": "S05-1033",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:9}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 120,
+        "vat": 28.8,
+        "vat_rate": 24,
+        "total": 148.8,
+        "deposit": null,
+        "amount_due": 148.8,
+        "iban": "GR7599900010000000000000005",
+        "reference": null,
+        "agreement_ref": "PO-2026-999",
+        "source": "api"
+      },
+      "expect": {
+        "status": "awaiting_approval",
+        "reasons": [
+          "no_agreement"
+        ],
+        "approver": "ops.lead@halcyon.example"
+      }
+    },
+    {
+      "case": "approver never answers (escalates after 48 h)",
+      "ref": "S13-B",
+      "body": {
+        "vat_id": "EL999000133",
+        "supplier_name": "Atlas Legal",
+        "invoice_number": "S13-1034",
+        "doc_type": "invoice",
+        "invoice_date": "{{day:10}}",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": 1200,
+        "vat": 288,
+        "vat_rate": 24,
+        "total": 1488,
+        "deposit": null,
+        "amount_due": 1488,
+        "iban": "GR5399900010000000000000013",
+        "reference": null,
+        "agreement_ref": null,
+        "source": "api"
+      },
+      "expect": {
+        "status": "awaiting_approval",
+        "reasons": [
+          "no_agreement",
+          "over_threshold"
+        ],
+        "approver": "ops.lead@halcyon.example"
+      }
+    }
+  ]
+}

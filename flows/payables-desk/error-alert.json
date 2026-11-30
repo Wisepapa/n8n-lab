@@ -1,0 +1,137 @@
+{
+  "name": "payables-error-alert",
+  "nodes": [
+    {
+      "id": "c1218f71-7dcf-4f74-88ef-11cf0c07fb77",
+      "position": [
+        -700,
+        -360
+      ],
+      "name": "Note: error alert",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "width": 640,
+        "height": 260,
+        "content": "## Payables desk: error alert\nEvery desk workflow names this one as its error workflow. It writes the failure to `ops_errors` and queues a message in the outbox, which the notifier sends to #ops-alerts. It has no Slack node of its own, so it can be published before Slack is connected."
+      }
+    },
+    {
+      "id": "85dcd029-5afa-4d40-811a-4e23b84e2d3a",
+      "position": [
+        0,
+        0
+      ],
+      "name": "When a desk workflow fails",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "id": "67dae9ef-8f3b-4506-8b55-f545b6ae82a5",
+      "position": [
+        300,
+        0
+      ],
+      "name": "Log the error",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "ops_errors",
+          "cachedResultName": "ops_errors"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "workflow": "={{ $json.workflow?.name ?? 'unknown' }}",
+            "node": "={{ $json.execution?.lastNodeExecuted ?? '' }}",
+            "message": "={{ String($json.execution?.error?.message ?? 'no message').slice(0, 500) }}",
+            "execution_url": "={{ $json.execution?.url ?? '' }}",
+            "at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "7d5170c4-6e1f-4a06-827c-cedb2c01fa4b",
+      "position": [
+        600,
+        0
+      ],
+      "name": "Queue the alert",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_outbox",
+          "cachedResultName": "pd_outbox"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "recipient": "={{ '#ops-alerts' }}",
+            "text": "={{ (e => 'Workflow ' + (e.workflow?.name ?? 'unknown') + ' failed at ' + (e.execution?.lastNodeExecuted ?? '?') + ': ' + String(e.execution?.error?.message ?? '').slice(0, 300) + ' ' + (e.execution?.url ?? ''))($('When a desk workflow fails').first().json) }}",
+            "ref": "={{ 'error|' + ($('When a desk workflow fails').first().json.execution?.id ?? $now.toMillis()) }}",
+            "status": "={{ 'queued' }}",
+            "attempts": 0,
+            "created_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When a desk workflow fails": {
+      "main": [
+        [
+          {
+            "node": "Log the error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log the error": {
+      "main": [
+        [
+          {
+            "node": "Queue the alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Athens",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": true
+  }
+}

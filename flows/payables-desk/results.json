@@ -1,0 +1,40 @@
+{
+  "at": "2026-11-30T15:30:10.019Z",
+  "passed": 102,
+  "failed": 0,
+  "metrics": {
+    "invoices": 33,
+    "exception_rate_intake": 0.2727272727272727,
+    "exception_rate_incl_run": 0.36363636363636365,
+    "straight_through_rate": 0.45454545454545453,
+    "approvals_by_people": 6,
+    "exceptions_for_clerk": 12,
+    "intake_ms_p50": 463.3883999999962,
+    "intake_ms_max": 958.1359999999986
+  },
+  "run": {
+    "run_id": "RUN-20261130-172956",
+    "count": 20,
+    "total": "11322.60",
+    "excluded": [
+      {
+        "invoice_key": "9ba9b0f5d8de1193f6d9e8730593da8487325ba85130b22a21d3a36a09f04b01",
+        "invoice_number": "S11-1016",
+        "reason": "vop_close_match",
+        "bank_name": "Patras Paper Mill"
+      },
+      {
+        "invoice_key": "8f695884432444d04417cb040bfacc1ef6a39ab13a255295a82170cef732918d",
+        "invoice_number": "S14-1017",
+        "reason": "vop_no_match",
+        "bank_name": ""
+      },
+      {
+        "invoice_key": "7bf711ed34db6e768604ec4e29f7652946c009626418bd3733c195de716fadf4",
+        "invoice_number": "S12-1018",
+        "reason": "supplier_changed_since_approval"
+      }
+    ]
+  },
+  "xsd": "valid"
+}

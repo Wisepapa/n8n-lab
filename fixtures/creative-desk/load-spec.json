@@ -1,0 +1,1 @@
+{ "client": "Spec Test Co", "title": "Spec request {{i}}", "deliverable": "ad_set", "deadline": "{{today+10}}", "brief": "Unique body number {{i}} for the intake load test; each one should queue exactly one row.", "requested_by": "load@test.example" }

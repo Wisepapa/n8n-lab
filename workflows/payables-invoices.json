@@ -1,0 +1,1867 @@
+{
+  "connections": {
+    "Already received?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reply 200 already received",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Find supplier",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Ask clerk to tell the supplier": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reply 200 decided",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Assigned approver?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Save approval decision",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 403 not the approver",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Audit approval decision": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Rejected?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Audit invoice received": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Someone needs to act?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Audit supplier hold": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reply 202 received",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Awaiting approval?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Assigned approver?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 409 not awaiting approval",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Decide": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Route",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find agreements": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Match agreement",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find invoice to decide": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Awaiting approval?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find past invoices": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Gather facts",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find supplier": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Find agreements",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Gather facts": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Run the checks",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "IBAN changed?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Put supplier on hold",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 202 received",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Look up invoice key": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Already received?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Make invoice key": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Look up invoice key",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Match agreement": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Find past invoices",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Put supplier on hold": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Audit supplier hold",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Receive approval decision": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Valid approval decision?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Receive invoice": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Valid invoice?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Rejected?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Ask clerk to tell the supplier",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 200 decided",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Reply 202 received": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Audit invoice received",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Save invoice",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Run the checks": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Decide",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Save approval decision": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Audit approval decision",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Save invoice": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "IBAN changed?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Someone needs to act?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Tell the person",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Valid approval decision?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Find invoice to decide",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 400 invalid decision",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Valid invoice?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Make invoice key",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 400 invalid invoice",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "eQDxwDWRxkh3gBM9",
+  "name": "payables-invoices",
+  "nodes": [
+    {
+      "id": "affbfa5d-1ef3-48ee-8004-ab2f66d1dd4f",
+      "name": "Note: invoices",
+      "parameters": {
+        "content": "## Payables desk: invoice checks\nAn extracted invoice (from `payables-extract`, an ERP, or the tests) comes in here. **Claude never decides**: every check below is a rule.\n\n- **Exceptions** (clerk): IBAN check digit, totals don't add up, credit note, not EUR, unknown supplier, supplier not trusted, **IBAN differs from the register** (the supplier also goes on hold), agreement out of dates, second invoice this period on a fixed agreement.\n- **Approval** (budget owner): no agreement, over tolerance (fixed), over the cap or the PO's total (with tolerance), over EUR 1000.\n- Otherwise **approved by rule**, due on the invoice date plus the *agreed* payment terms.\n\nThe same supplier VAT ID and invoice number answer **200 already_received**. Settings: threshold EUR 1000; clerk ap.clerk@halcyon.example; fallback approver finance.manager@halcyon.example.",
+        "height": 330,
+        "width": 760
+      },
+      "position": [
+        -700,
+        -360
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "KNBDKNHk4V6I2mth",
+          "name": "Payables desk key"
+        }
+      },
+      "id": "71f5eb31-9e8a-4547-85d9-5db5cf285dae",
+      "name": "Receive invoice",
+      "parameters": {
+        "authentication": "headerAuth",
+        "httpMethod": "POST",
+        "options": {},
+        "path": "pd-invoice",
+        "responseMode": "responseNode"
+      },
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "webhookId": "7cba55e3-8ee4-4ae4-82e1-132b5c7ef946"
+    },
+    {
+      "id": "ee25ba4b-cd42-4a9e-8e05-15dc882234b0",
+      "name": "Valid invoice?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "6690e9c8-0b07-4b5c-8f45-0e7ba7c6abda",
+              "leftValue": "={{ (typeof $json.body.vat_id === 'string' && /^[A-Z]{2}[0-9A-Z]{2,13}$/.test($json.body.vat_id.replace(/\\s+/g, '').toUpperCase())) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "ebb9c5a2-aa5f-41f0-83fa-0db1e6f8b242",
+              "leftValue": "={{ typeof $json.body.supplier_name === 'string' && $json.body.supplier_name.trim().length >= 1 && $json.body.supplier_name.length <= 140 }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "c8931d14-87e2-4897-8bf8-242426c5a35b",
+              "leftValue": "={{ typeof $json.body.invoice_number === 'string' && $json.body.invoice_number.trim().length >= 1 && $json.body.invoice_number.length <= 35 }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "3db7a097-2bba-46b4-83da-a84c5e24e668",
+              "leftValue": "={{ ['invoice', 'credit_note'].includes($json.body.doc_type) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "46303b7e-8ddb-4b7f-81ce-5fed65707e85",
+              "leftValue": "={{ (typeof $json.body.invoice_date === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test($json.body.invoice_date) && DateTime.fromISO($json.body.invoice_date).isValid) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "4d4387d0-bc6e-483f-84a5-a8ae1ef46ee4",
+              "leftValue": "={{ $json.body.due_date == null || (typeof $json.body.due_date === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test($json.body.due_date) && DateTime.fromISO($json.body.due_date).isValid) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "94f3f441-7310-4a2d-8ee6-e4ab2c14b123",
+              "leftValue": "={{ typeof $json.body.currency === 'string' && /^[A-Z]{3}$/.test($json.body.currency) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "b1a493cb-8b5f-4ded-8aa5-6af20c8bc7af",
+              "leftValue": "={{ (b => (typeof b.subtotal === 'number' && Number.isFinite(b.subtotal)) && (typeof b.vat === 'number' && Number.isFinite(b.vat)) && (typeof b.total === 'number' && Number.isFinite(b.total)) && (typeof b.amount_due === 'number' && Number.isFinite(b.amount_due)) && (b.deposit == null || (typeof b.deposit === 'number' && Number.isFinite(b.deposit))) && (b.vat_rate == null || (typeof b.vat_rate === 'number' && Number.isFinite(b.vat_rate))))($json.body) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "b11a17ac-f116-4938-8622-fdf8503bd8ec",
+              "leftValue": "={{ typeof $json.body.iban === 'string' && $json.body.iban.trim().length >= 1 }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "76e6fb15-37b9-4be6-8f07-c7a1edf4bbc0",
+              "leftValue": "={{ $json.body.source == null || ['email', 'upload', 'api'].includes($json.body.source) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        300,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "id": "67c18077-4c20-4da2-8350-75d908bc72a7",
+      "name": "Make invoice key",
+      "parameters": {
+        "action": "hash",
+        "dataPropertyName": "invoice_key",
+        "encoding": "hex",
+        "type": "SHA256",
+        "value": "={{ String($json.body.vat_id ?? '').replace(/\\s+/g, '').toUpperCase() + '|' + $json.body.invoice_number.trim().toUpperCase() }}"
+      },
+      "position": [
+        600,
+        0
+      ],
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2
+    },
+    {
+      "alwaysOutputData": true,
+      "id": "aa0534b4-bb16-44d4-8abd-d817c329cdaa",
+      "maxTries": 3,
+      "name": "Look up invoice key",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_invoices",
+          "mode": "name",
+          "value": "pd_invoices"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "invoice_key",
+              "keyValue": "={{ $json.invoice_key }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "get",
+        "resource": "row"
+      },
+      "position": [
+        900,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "1e3cc633-193f-4e2e-8455-aad2840b642f",
+      "name": "Already received?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "e4f280c4-d70c-4a29-83a1-a1952711ea42",
+              "leftValue": "={{ !!$json.id }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        1200,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "6a40b5ba-017d-4dba-8ed8-c98ac4f065ac",
+      "maxTries": 3,
+      "name": "Find supplier",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_suppliers",
+          "mode": "name",
+          "value": "pd_suppliers"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "vat_id",
+              "keyValue": "={{ String($('Receive invoice').first().json.body.vat_id ?? '').replace(/\\s+/g, '').toUpperCase() }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "get",
+        "resource": "row"
+      },
+      "position": [
+        1500,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "1430622e-ab04-4ee6-80c1-37ae432b9ee3",
+      "maxTries": 3,
+      "name": "Find agreements",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_agreements",
+          "mode": "name",
+          "value": "pd_agreements"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "vat_id",
+              "keyValue": "={{ String($('Receive invoice').first().json.body.vat_id ?? '').replace(/\\s+/g, '').toUpperCase() }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "get",
+        "resource": "row",
+        "returnAll": true
+      },
+      "position": [
+        1800,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "a7f60b3c-02df-45e4-8f0d-96697fb8fec7",
+      "name": "Match agreement",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9bdd3d21-28be-4941-876c-8d5f7fb53421",
+              "name": "agreement",
+              "type": "object",
+              "value": "={{ (b => { const ref = String(b.agreement_ref ?? '').trim(); const all = $('Find agreements').all().map(i => i.json).filter(a => a.id && a.status === 'active'); if (ref) return all.find(a => a.agreement_id === ref) ?? {}; if (all.length === 1) return all[0]; const dated = all.filter(a => b.invoice_date >= a.valid_from && b.invoice_date <= a.valid_to); return dated.length === 1 ? dated[0] : {}; })($('Receive invoice').first().json.body) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        2100,
+        0
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5
+    },
+    {
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "76288c2b-2ffa-42b3-83c9-ff75a96048f3",
+      "maxTries": 3,
+      "name": "Find past invoices",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_invoices",
+          "mode": "name",
+          "value": "pd_invoices"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "vat_id",
+              "keyValue": "={{ String($('Receive invoice').first().json.body.vat_id ?? '').replace(/\\s+/g, '').toUpperCase() }}"
+            },
+            {
+              "condition": "eq",
+              "keyName": "agreement_id",
+              "keyValue": "={{ $json.agreement.agreement_id || '(no agreement)' }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "get",
+        "resource": "row",
+        "returnAll": true
+      },
+      "position": [
+        2400,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "1e5a152a-df5b-4619-8f89-310451276530",
+      "name": "Gather facts",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "17dc4695-15ea-4a94-87a5-0931f96dc114",
+              "name": "key",
+              "type": "string",
+              "value": "={{ $('Make invoice key').first().json.invoice_key }}"
+            },
+            {
+              "id": "a49d5696-341c-4b46-8b84-2d592729020e",
+              "name": "inv",
+              "type": "object",
+              "value": "={{ (b => ({ vat_id: String(b.vat_id ?? '').replace(/\\s+/g, '').toUpperCase(), supplier_name: b.supplier_name.trim(), invoice_number: b.invoice_number.trim(), doc_type: b.doc_type, invoice_date: b.invoice_date, due_date: b.due_date ?? '', currency: b.currency, subtotal: b.subtotal, vat: b.vat, vat_rate: b.vat_rate ?? null, total: b.total, deposit: b.deposit ?? 0, amount_due: b.amount_due, iban: String(b.iban ?? '').replace(/\\s+/g, '').toUpperCase(), reference: String(b.reference ?? '').trim(), agreement_ref: String(b.agreement_ref ?? '').trim(), source: b.source ?? 'api', period: b.invoice_date.slice(0, 7) }))($('Receive invoice').first().json.body) }}"
+            },
+            {
+              "id": "160a43d1-15d8-43b4-82d0-24a512644e61",
+              "name": "supplier",
+              "type": "object",
+              "value": "={{ (r => r && r.id ? r : {})($('Find supplier').first().json) }}"
+            },
+            {
+              "id": "8ad2a1d6-0acb-4c85-8a19-cb708d7468f3",
+              "name": "agreement",
+              "type": "object",
+              "value": "={{ $('Match agreement').first().json.agreement }}"
+            },
+            {
+              "id": "01abb067-91bd-4013-8cb2-f3f0ead1c535",
+              "name": "past",
+              "type": "array",
+              "value": "={{ $('Find past invoices').all().map(i => i.json).filter(r => r.id && r.status !== 'rejected') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        2700,
+        0
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5
+    },
+    {
+      "id": "5db2dd38-d323-48df-869c-a6620a94e948",
+      "name": "Run the checks",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d65d2c01-9839-408d-866d-7c1139579953",
+              "name": "iban_valid",
+              "type": "boolean",
+              "value": "={{ (() => { const s = String($json.inv.iban ?? '').replace(/\\s+/g, '').toUpperCase(); if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$/.test(s)) return false; const r = (s.slice(4) + s.slice(0, 4)).split('').map(c => /[A-Z]/.test(c) ? String(c.charCodeAt(0) - 55) : c).join(''); return r.split('').reduce((m, d) => (m * 10 + Number(d)) % 97, 0) === 1; })() }}"
+            },
+            {
+              "id": "1eb87ee0-275d-46d1-852e-d7caf4316b33",
+              "name": "totals_add_up",
+              "type": "boolean",
+              "value": "={{ (i => Math.abs(i.subtotal + i.vat - i.total) < 0.005 && Math.abs(i.total - i.deposit - i.amount_due) < 0.005 && (i.vat_rate === null || Math.abs(Math.round(i.subtotal * i.vat_rate) / 100 - i.vat) < 0.015))($json.inv) }}"
+            },
+            {
+              "id": "03dd3e7d-8911-4734-8e20-2c0e86f82c88",
+              "name": "is_invoice",
+              "type": "boolean",
+              "value": "={{ $json.inv.doc_type === 'invoice' }}"
+            },
+            {
+              "id": "1f61c5df-3bcf-4523-8f84-5b0ebf95c3db",
+              "name": "in_euro",
+              "type": "boolean",
+              "value": "={{ $json.inv.currency === 'EUR' }}"
+            },
+            {
+              "id": "706c39a4-18a2-4c14-890c-879830bcd3b3",
+              "name": "supplier_known",
+              "type": "boolean",
+              "value": "={{ !!$json.supplier.id }}"
+            },
+            {
+              "id": "6f57fabb-4200-4e95-83c3-291e3d6cf369",
+              "name": "supplier_trusted",
+              "type": "boolean",
+              "value": "={{ $json.supplier.status === 'trusted' }}"
+            },
+            {
+              "id": "d7889419-be8b-4967-8041-bdb41af6e377",
+              "name": "iban_matches_register",
+              "type": "boolean",
+              "value": "={{ !$json.supplier.id || $json.supplier.iban === $json.inv.iban }}"
+            },
+            {
+              "id": "9473a7c4-d041-404e-840e-37634041b7a6",
+              "name": "has_agreement",
+              "type": "boolean",
+              "value": "={{ !!$json.agreement.id }}"
+            },
+            {
+              "id": "ff59bbe4-b708-4b20-8978-ee14588bfe43",
+              "name": "agreement_in_dates",
+              "type": "boolean",
+              "value": "={{ !$json.agreement.id || ($json.inv.invoice_date >= $json.agreement.valid_from && $json.inv.invoice_date <= $json.agreement.valid_to) }}"
+            },
+            {
+              "id": "9d076a7e-2020-440f-885b-7ecd79d5fde7",
+              "name": "first_this_period",
+              "type": "boolean",
+              "value": "={{ $json.agreement.kind !== 'fixed' || !$json.past.some(p => p.agreement_id === $json.agreement.agreement_id && p.period === $json.inv.period) }}"
+            },
+            {
+              "id": "8d04ad41-559a-411e-8207-7031ef854eb5",
+              "name": "within_tolerance",
+              "type": "boolean",
+              "value": "={{ $json.agreement.kind !== 'fixed' || $json.inv.amount_due <= $json.agreement.amount * (1 + $json.agreement.tolerance_pct / 100) + 0.005 }}"
+            },
+            {
+              "id": "a8f9dda0-bf23-4c44-8d27-aac097df5eda",
+              "name": "within_cap",
+              "type": "boolean",
+              "value": "={{ !['cap', 'po'].includes($json.agreement.kind) || $json.past.filter(p => p.agreement_id && p.agreement_id === $json.agreement.agreement_id && ['awaiting_approval', 'approved', 'in_run', 'sent_to_bank'].includes(p.status)).reduce((s, p) => s + p.amount_due, 0) + $json.inv.amount_due <= ($json.agreement.kind === 'cap' ? $json.agreement.cap_total : $json.agreement.amount * (1 + $json.agreement.tolerance_pct / 100)) + 0.005 }}"
+            },
+            {
+              "id": "961a8800-8939-4c5a-812f-4e83bf63a0ca",
+              "name": "under_threshold",
+              "type": "boolean",
+              "value": "={{ $json.inv.amount_due <= 1000 }}"
+            },
+            {
+              "id": "04611287-da8b-4b62-8cb4-9ec7a3e60bad",
+              "name": "due_date",
+              "type": "string",
+              "value": "={{ DateTime.fromISO($json.inv.invoice_date).plus({ days: $json.supplier.payment_terms_days ?? 30 }).toISODate() }}"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "position": [
+        3000,
+        0
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5
+    },
+    {
+      "id": "a6d6271b-0c65-4a6c-8309-9bbafb89c418",
+      "name": "Decide",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "145416e9-b309-4c3c-8325-1d92549dc1fc",
+              "name": "exceptions",
+              "type": "array",
+              "value": "={{ [!$json.iban_valid && 'iban_check_digit', !$json.totals_add_up && 'totals_mismatch', !$json.is_invoice && 'credit_note', !$json.in_euro && 'foreign_currency', !$json.supplier_known && 'unknown_supplier', $json.supplier_known && !$json.supplier_trusted && 'supplier_' + $json.supplier.status, $json.iban_valid && !$json.iban_matches_register && 'iban_changed', !$json.agreement_in_dates && 'agreement_out_of_dates', !$json.first_this_period && 'second_invoice_this_period'].filter(Boolean) }}"
+            },
+            {
+              "id": "c4c09a2c-5433-4b18-8303-1382ac1dc30f",
+              "name": "approvals",
+              "type": "array",
+              "value": "={{ [$json.supplier_known && !$json.has_agreement && 'no_agreement', !$json.within_tolerance && 'over_tolerance', !$json.within_cap && ($json.agreement.kind === 'po' ? 'po_exceeded' : 'cap_exceeded'), !$json.under_threshold && 'over_threshold'].filter(Boolean) }}"
+            },
+            {
+              "id": "265c160a-7782-4872-844b-0be8a521acc7",
+              "name": "terms_note",
+              "type": "string",
+              "value": "={{ $json.inv.due_date && $json.inv.due_date < $json.due_date ? 'invoice asks for ' + $json.inv.due_date + '; the agreed terms give ' + $json.due_date : '' }}"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "position": [
+        3300,
+        0
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5
+    },
+    {
+      "id": "b1b31961-2cb4-4080-8eb1-e7a635083e31",
+      "name": "Route",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9249c483-15b9-4086-8452-b526b9bd6403",
+              "name": "status",
+              "type": "string",
+              "value": "={{ $json.exceptions.length ? 'exception' : $json.approvals.length ? 'awaiting_approval' : 'approved' }}"
+            },
+            {
+              "id": "6a021b01-11c6-4a3d-8677-bf512c8f2934",
+              "name": "approver",
+              "type": "string",
+              "value": "={{ $json.exceptions.length || !$json.approvals.length ? '' : ($json.agreement.budget_owner || $json.supplier.default_owner || 'finance.manager@halcyon.example') }}"
+            },
+            {
+              "id": "aae9a28d-d525-4af1-82bc-79fdd9221159",
+              "name": "reasons",
+              "type": "string",
+              "value": "={{ [...$json.exceptions, ...$json.approvals].join(', ') }}"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "position": [
+        3600,
+        0
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5
+    },
+    {
+      "id": "2a2cf014-cde1-4e16-83e1-dfc0629ecc3a",
+      "maxTries": 3,
+      "name": "Save invoice",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "invoice_key"
+          ],
+          "schema": [],
+          "value": {
+            "agreement_id": "={{ $json.agreement.agreement_id ?? '' }}",
+            "amount_due": "={{ $json.inv.amount_due }}",
+            "approval_requested_at": "={{ $json.status === 'awaiting_approval' ? $now.toISO() : null }}",
+            "approver": "={{ $json.approver }}",
+            "currency": "={{ $json.inv.currency }}",
+            "decided_at": "={{ $json.status === 'approved' ? $now.toISO() : null }}",
+            "decided_by": "={{ $json.status === 'approved' ? 'desk (rule)' : '' }}",
+            "doc_type": "={{ $json.inv.doc_type }}",
+            "due_date": "={{ $json.due_date }}",
+            "iban": "={{ $json.inv.iban }}",
+            "invoice_date": "={{ $json.inv.invoice_date }}",
+            "invoice_key": "={{ $json.key }}",
+            "invoice_number": "={{ $json.inv.invoice_number }}",
+            "period": "={{ $json.inv.period }}",
+            "reasons": "={{ $json.reasons }}",
+            "received_at": "={{ $now.toISO() }}",
+            "reference": "={{ $json.inv.reference }}",
+            "source": "={{ $json.inv.source }}",
+            "status": "={{ $json.status }}",
+            "subtotal": "={{ $json.inv.subtotal }}",
+            "supplier_name": "={{ $json.inv.supplier_name }}",
+            "terms_note": "={{ $json.terms_note }}",
+            "total": "={{ $json.inv.total }}",
+            "vat": "={{ $json.inv.vat }}",
+            "vat_id": "={{ $json.inv.vat_id }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_invoices",
+          "mode": "name",
+          "value": "pd_invoices"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "invoice_key",
+              "keyValue": "={{ $json.key }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "upsert",
+        "resource": "row"
+      },
+      "position": [
+        3900,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "434c72c0-fe7e-4871-8eda-30fb433639d2",
+      "name": "IBAN changed?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "5f45f1b9-e70b-4828-8a88-756ad16d9dfa",
+              "leftValue": "={{ $('Route').first().json.exceptions.includes('iban_changed') && $('Route').first().json.supplier.status === 'trusted' }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        4200,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "id": "e7787947-fd37-4bd4-8d9c-e5648c9a1baf",
+      "maxTries": 3,
+      "name": "Put supplier on hold",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "status": "={{ 'on_hold' }}",
+            "updated_at": "={{ $now.toISO() }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_suppliers",
+          "mode": "name",
+          "value": "pd_suppliers"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "vat_id",
+              "keyValue": "={{ $('Route').first().json.inv.vat_id }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "update",
+        "resource": "row"
+      },
+      "position": [
+        4500,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "e4832203-27ef-4697-846a-51d46287040c",
+      "maxTries": 3,
+      "name": "Audit supplier hold",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "actor": "={{ 'desk' }}",
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'supplier' }}",
+            "entity_id": "={{ $('Route').first().json.inv.vat_id }}",
+            "event": "={{ 'held_iban_changed' }}",
+            "from_status": "={{ 'trusted' }}",
+            "note": "={{ 'invoice ' + $('Route').first().json.inv.invoice_number + ' asked for IBAN ' + $('Route').first().json.inv.iban + '; register has ' + $('Route').first().json.supplier.iban }}",
+            "to_status": "={{ 'on_hold' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_audit",
+          "mode": "name",
+          "value": "pd_audit"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        4800,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "45457138-2275-495e-8cea-26bb6a68b6c4",
+      "maxTries": 3,
+      "name": "Audit invoice received",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "actor": "={{ 'desk' }}",
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'invoice' }}",
+            "entity_id": "={{ $('Route').first().json.key }}",
+            "event": "={{ 'received' }}",
+            "from_status": "={{ '' }}",
+            "note": "={{ $('Route').first().json.reasons || 'all checks passed' }}",
+            "to_status": "={{ $('Route').first().json.status }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_audit",
+          "mode": "name",
+          "value": "pd_audit"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        5400,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "0f6fd542-52a2-4a6b-8a66-0322c5645f23",
+      "name": "Someone needs to act?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "eecbdc3d-8362-4d83-8d68-34067333051b",
+              "leftValue": "={{ $('Route').first().json.status !== 'approved' }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        5700,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "id": "888fac8a-b1e7-4f53-879c-cbaac4b38ec9",
+      "maxTries": 3,
+      "name": "Tell the person",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "attempts": 0,
+            "created_at": "={{ $now.toISO() }}",
+            "recipient": "={{ $('Route').first().json.status === 'exception' ? 'ap.clerk@halcyon.example' : $('Route').first().json.approver }}",
+            "ref": "={{ 'invoice|' + $('Route').first().json.key }}",
+            "status": "={{ 'queued' }}",
+            "text": "={{ $('Route').first().json.status === 'exception' ? 'Invoice ' + $('Route').first().json.inv.invoice_number + ' from ' + $('Route').first().json.inv.supplier_name + ' (' + $('Route').first().json.inv.currency + ' ' + $('Route').first().json.inv.amount_due + ') is held: ' + $('Route').first().json.reasons + '.' + ($('Route').first().json.exceptions.includes('iban_changed') ? ' The bank details differ from the register: call the supplier on the number on file (' + $('Route').first().json.supplier.phone_on_file + '), never one from the email.' : '') : 'Please approve or reject invoice ' + $('Route').first().json.inv.invoice_number + ' from ' + $('Route').first().json.inv.supplier_name + ' for ' + $('Route').first().json.inv.currency + ' ' + $('Route').first().json.inv.amount_due + ' (' + $('Route').first().json.reasons + '). Invoice ' + $('Route').first().json.key.slice(0, 12) + '.' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_outbox",
+          "mode": "name",
+          "value": "pd_outbox"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        6000,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "708f8729-9bec-4a33-8ced-e862beac32f6",
+      "name": "Reply 202 received",
+      "parameters": {
+        "options": {
+          "responseCode": 202
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ invoice_key: $('Route').first().json.key, status: $('Route').first().json.status, reasons: [...$('Route').first().json.exceptions, ...$('Route').first().json.approvals], approver: $('Route').first().json.approver, due_date: $('Route').first().json.due_date, terms_note: $('Route').first().json.terms_note }) }}"
+      },
+      "position": [
+        5100,
+        0
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "aa4036a8-50dd-4aeb-8d64-5defa6e07184",
+      "name": "Reply 200 already received",
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'already_received', invoice_key: $json.invoice_key, current_status: $json.status }) }}"
+      },
+      "position": [
+        1500,
+        190
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "7e0313be-ac3d-472a-85e0-a316f41419b3",
+      "name": "Reply 400 invalid invoice",
+      "parameters": {
+        "options": {
+          "responseCode": 400
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'validation_error', message: 'Missing or invalid fields.', expected: { vat_id: 'e.g. EL123456789', supplier_name: 'string', invoice_number: 'string, max 35', doc_type: 'invoice | credit_note', invoice_date: 'YYYY-MM-DD', due_date: 'YYYY-MM-DD or null', currency: 'ISO 4217', subtotal: 'number', vat: 'number', vat_rate: 'percent or null', total: 'number', deposit: 'number or null', amount_due: 'number', iban: 'string', reference: 'optional', agreement_ref: 'optional', source: 'email | upload | api' } }) }}"
+      },
+      "position": [
+        600,
+        190
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "KNBDKNHk4V6I2mth",
+          "name": "Payables desk key"
+        }
+      },
+      "id": "15aa1cf1-ce35-4f54-8fc0-b1fb10dd60ea",
+      "name": "Receive approval decision",
+      "parameters": {
+        "authentication": "headerAuth",
+        "httpMethod": "POST",
+        "options": {},
+        "path": "pd-approval",
+        "responseMode": "responseNode"
+      },
+      "position": [
+        0,
+        190
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "webhookId": "0bb5b971-3a61-4040-8676-fc59dc2b41d9"
+    },
+    {
+      "id": "147af427-4c93-44d5-8049-ea338dc57767",
+      "name": "Valid approval decision?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "e6aa1b3e-224e-4456-800a-6099e0f937cb",
+              "leftValue": "={{ typeof $json.body.invoice_key === 'string' && $json.body.invoice_key.length === 64 }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "98cd2e0b-49f3-4d02-8790-d6434ead0cd8",
+              "leftValue": "={{ ['approve', 'reject'].includes($json.body.decision) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "e8d8a136-82b6-4721-8ed9-6e272386e2d7",
+              "leftValue": "={{ (typeof $json.body.decided_by === 'string' && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test($json.body.decided_by)) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "ebec09c2-fba3-4d40-8ef2-f2a408ae5710",
+              "leftValue": "={{ $json.body.decision === 'approve' || (typeof $json.body.reason === 'string' && $json.body.reason.trim().length >= 3) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        300,
+        190
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "alwaysOutputData": true,
+      "id": "72ca2d0c-3320-4bfd-8040-cf6f6ba101da",
+      "maxTries": 3,
+      "name": "Find invoice to decide",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_invoices",
+          "mode": "name",
+          "value": "pd_invoices"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "invoice_key",
+              "keyValue": "={{ $json.body.invoice_key }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "get",
+        "resource": "row"
+      },
+      "position": [
+        600,
+        380
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "d393a406-a6bf-4c18-8d8b-71a4e959f936",
+      "name": "Awaiting approval?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "740a2fee-7bfc-491b-8929-e04dcf14e207",
+              "leftValue": "={{ !!$json.id && $json.status === 'awaiting_approval' }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        900,
+        190
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "id": "1851427c-b8af-4343-82f7-a43bb7ccae3a",
+      "name": "Assigned approver?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "23898825-526b-4167-8a85-c3c1fce8657b",
+              "leftValue": "={{ $('Receive approval decision').first().json.body.decided_by.trim().toLowerCase() === String($json.approver).toLowerCase() }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        1200,
+        190
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "id": "cdbbe965-01d5-44d5-8566-16f11e6aa93e",
+      "maxTries": 3,
+      "name": "Save approval decision",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "decided_at": "={{ $now.toISO() }}",
+            "decided_by": "={{ $('Receive approval decision').first().json.body.decided_by.trim().toLowerCase() }}",
+            "reasons": "={{ $('Receive approval decision').first().json.body.decision === 'approve' ? $('Find invoice to decide').first().json.reasons : $('Find invoice to decide').first().json.reasons + '; rejected: ' + $('Receive approval decision').first().json.body.reason.trim() }}",
+            "status": "={{ $('Receive approval decision').first().json.body.decision === 'approve' ? 'approved' : 'rejected' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_invoices",
+          "mode": "name",
+          "value": "pd_invoices"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "invoice_key",
+              "keyValue": "={{ $('Find invoice to decide').first().json.invoice_key }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "update",
+        "resource": "row"
+      },
+      "position": [
+        1500,
+        380
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "94a9776a-9bc2-4162-84cf-225fbf6e2f85",
+      "maxTries": 3,
+      "name": "Audit approval decision",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "actor": "={{ $('Receive approval decision').first().json.body.decided_by.trim().toLowerCase() }}",
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'invoice' }}",
+            "entity_id": "={{ $('Find invoice to decide').first().json.invoice_key }}",
+            "event": "={{ 'decided' }}",
+            "from_status": "={{ 'awaiting_approval' }}",
+            "note": "={{ String($('Receive approval decision').first().json.body.reason ?? '') }}",
+            "to_status": "={{ $('Receive approval decision').first().json.body.decision === 'approve' ? 'approved' : 'rejected' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_audit",
+          "mode": "name",
+          "value": "pd_audit"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        1800,
+        190
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "e73cff9e-138b-414a-85f9-34a676a3601b",
+      "name": "Rejected?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "6ef69f32-24a9-4d7b-88ef-d401b88a3fdb",
+              "leftValue": "={{ $('Receive approval decision').first().json.body.decision === 'reject' }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        2100,
+        190
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "id": "ab39f7eb-9bb1-4589-85a0-9ba0b183a8a3",
+      "maxTries": 3,
+      "name": "Ask clerk to tell the supplier",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "attempts": 0,
+            "created_at": "={{ $now.toISO() }}",
+            "recipient": "={{ 'ap.clerk@halcyon.example' }}",
+            "ref": "={{ 'rejected|' + $('Find invoice to decide').first().json.invoice_key }}",
+            "status": "={{ 'queued' }}",
+            "text": "={{ 'Invoice ' + $('Find invoice to decide').first().json.invoice_number + ' from ' + $('Find invoice to decide').first().json.supplier_name + ' was rejected by ' + $('Receive approval decision').first().json.body.decided_by + ': ' + $('Receive approval decision').first().json.body.reason.trim() + '. Tell the supplier why.' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_outbox",
+          "mode": "name",
+          "value": "pd_outbox"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        2400,
+        190
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "0fc3c30f-0845-4cfe-87b6-2cd7d75b6664",
+      "name": "Reply 200 decided",
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: $('Receive approval decision').first().json.body.decision === 'approve' ? 'approved' : 'rejected', invoice_key: $('Find invoice to decide').first().json.invoice_key }) }}"
+      },
+      "position": [
+        2700,
+        190
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "7f55031b-bba1-450f-8729-e80fc5829849",
+      "name": "Reply 409 not awaiting approval",
+      "parameters": {
+        "options": {
+          "responseCode": 409
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'not_awaiting_approval', current_status: $json.status ?? 'not_found' }) }}"
+      },
+      "position": [
+        1200,
+        380
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "91ac94fe-f1a8-476a-8f0f-19e08634ac43",
+      "name": "Reply 403 not the approver",
+      "parameters": {
+        "options": {
+          "responseCode": 403
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'not_the_approver', message: 'Only the assigned approver can decide this invoice.', approver: $json.approver }) }}"
+      },
+      "position": [
+        1500,
+        570
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "22e76ecf-6fcc-4f77-8b53-ab85b514999e",
+      "name": "Reply 400 invalid decision",
+      "parameters": {
+        "options": {
+          "responseCode": 400
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'validation_error', expected: { invoice_key: '64 hex chars', decision: 'approve | reject', decided_by: 'email', reason: 'required to reject' } }) }}"
+      },
+      "position": [
+        600,
+        570
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "ce9a9d41-63e7-4ce7-8a4c-5de8a46abddf",
+      "name": "Reply 500 storage failed",
+      "parameters": {
+        "options": {
+          "responseCode": 500
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'internal_error', message: 'Not stored. Retry with the same body; it will not be duplicated.' }) }}"
+      },
+      "position": [
+        0,
+        380
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    }
+  ],
+  "pinData": null,
+  "settings": {
+    "availableInMCP": true,
+    "errorWorkflow": "F7JBUCwst7zJWWNd",
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": true,
+    "timezone": "Europe/Athens"
+  }
+}

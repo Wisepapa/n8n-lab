@@ -1,0 +1,703 @@
+{
+  "connections": {
+    "Audit escalation": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Tell finance manager",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Escalate to finance manager": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Audit escalation",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Every hour": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Find waiting approvals",
+            "type": "main"
+          },
+          {
+            "index": 0,
+            "node": "Find fixed agreements",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Expected by now": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Find this month invoices",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find fixed agreements": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Expected by now",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find this month invoices": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "List missing invoices",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find waiting approvals": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Waiting over 48 h",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "List missing invoices": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "One row per missing invoice",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mondays 09:00": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Prepare the weekly run",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Not nudged yet": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Nudge the clerk",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Nudge the clerk": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Audit nudge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "One row per missing invoice": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Not nudged yet",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Waiting over 48 h": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Escalate to finance manager",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "yuCxl2R3lkCmcLLi",
+  "name": "payables-sweeper",
+  "nodes": [
+    {
+      "id": "840cda73-e29b-4ba2-81aa-e12b048d7058",
+      "name": "Note: sweeper",
+      "parameters": {
+        "content": "## Payables desk: hourly sweeper\n- **Escalation.** An invoice awaiting approval for over 48 h moves to the finance manager (finance.manager@halcyon.example), once (`escalated_at`).\n- **Expected invoices.** From day 10 of the month, each active fixed agreement with no invoice this month gets one nudge to the clerk (the outbox `ref` is unique per agreement and month).\n- **Weekly run.** Mondays 09:00 it asks `payables-run` to prepare the payment run, through the same API a person uses (Why HTTP: one endpoint for runs, so the schedule gets the same checks and the same four-eyes sign-off).",
+        "height": 280,
+        "width": 720
+      },
+      "position": [
+        -700,
+        -360
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "93997ba8-36ae-4adc-8aea-f263626d67c5",
+      "name": "Every hour",
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4
+    },
+    {
+      "id": "c458a978-dae9-49a5-8045-8e9c8e6101ab",
+      "maxTries": 3,
+      "name": "Find waiting approvals",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_invoices",
+          "mode": "name",
+          "value": "pd_invoices"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "status",
+              "keyValue": "={{ 'awaiting_approval' }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "get",
+        "resource": "row",
+        "returnAll": true
+      },
+      "position": [
+        300,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "47837313-3d5e-46e3-8689-42c862fb37e6",
+      "name": "Waiting over 48 h",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "0ef7aa72-d6a8-4719-88fb-36da5ac0b2bb",
+              "leftValue": "={{ !$json.escalated_at && !!$json.approval_requested_at && new Date($json.approval_requested_at).getTime() < $now.minus({ hours: 48 }).toMillis() }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        600,
+        0
+      ],
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4
+    },
+    {
+      "id": "d7e99059-ecca-488f-847d-571ea402a532",
+      "maxTries": 3,
+      "name": "Escalate to finance manager",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "approver": "={{ 'finance.manager@halcyon.example' }}",
+            "escalated_at": "={{ $now.toISO() }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_invoices",
+          "mode": "name",
+          "value": "pd_invoices"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "id",
+              "keyValue": "={{ $json.id }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "update",
+        "resource": "row"
+      },
+      "position": [
+        900,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "c05c15cf-0550-4715-875e-17c28245bbea",
+      "maxTries": 3,
+      "name": "Audit escalation",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "actor": "={{ 'desk' }}",
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'invoice' }}",
+            "entity_id": "={{ $('Waiting over 48 h').item.json.invoice_key }}",
+            "event": "={{ 'escalated' }}",
+            "from_status": "={{ 'awaiting_approval' }}",
+            "note": "={{ 'no answer from ' + $('Waiting over 48 h').item.json.approver + ' in 48 h; now with finance.manager@halcyon.example' }}",
+            "to_status": "={{ 'awaiting_approval' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_audit",
+          "mode": "name",
+          "value": "pd_audit"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        1200,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "5b96933c-135d-48c3-89c8-6038ac5f5ea5",
+      "maxTries": 3,
+      "name": "Tell finance manager",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "attempts": 0,
+            "created_at": "={{ $now.toISO() }}",
+            "recipient": "={{ 'finance.manager@halcyon.example' }}",
+            "ref": "={{ 'escalated|' + $('Waiting over 48 h').item.json.invoice_key }}",
+            "status": "={{ 'queued' }}",
+            "text": "={{ 'Escalated to you: invoice ' + $('Waiting over 48 h').item.json.invoice_number + ' from ' + $('Waiting over 48 h').item.json.supplier_name + ' (EUR ' + $('Waiting over 48 h').item.json.amount_due + ') waited 48 h for ' + $('Waiting over 48 h').item.json.approver + '.' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_outbox",
+          "mode": "name",
+          "value": "pd_outbox"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        1500,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "5c7ba642-1ce5-4e65-8479-b7096174df7a",
+      "maxTries": 3,
+      "name": "Find fixed agreements",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_agreements",
+          "mode": "name",
+          "value": "pd_agreements"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "kind",
+              "keyValue": "={{ 'fixed' }}"
+            },
+            {
+              "condition": "eq",
+              "keyName": "status",
+              "keyValue": "={{ 'active' }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "get",
+        "resource": "row",
+        "returnAll": true
+      },
+      "position": [
+        300,
+        190
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "3ac70a1e-9cdb-4c08-89da-27b82d2d3c0b",
+      "name": "Expected by now",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "f8f2886d-bc15-4165-8d6b-c7dd54d4d852",
+              "leftValue": "={{ $today.day >= 10 && $today.toISODate() >= $json.valid_from && $today.toISODate() <= $json.valid_to }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        600,
+        190
+      ],
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4
+    },
+    {
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "7f66fb1c-98b3-44d7-84b5-698b1d3fa6bc",
+      "maxTries": 3,
+      "name": "Find this month invoices",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_invoices",
+          "mode": "name",
+          "value": "pd_invoices"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "period",
+              "keyValue": "={{ $today.toFormat('yyyy-MM') }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "get",
+        "resource": "row",
+        "returnAll": true
+      },
+      "position": [
+        900,
+        190
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "f44c9fef-0710-4966-8075-6153677b2c07",
+      "name": "List missing invoices",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "23a8c425-320c-41ee-8aba-2279c978271f",
+              "name": "missing",
+              "type": "array",
+              "value": "={{ $('Expected by now').all().map(i => i.json).filter(a => !$('Find this month invoices').all().some(i => i.json.agreement_id === a.agreement_id)).map(a => ({ agreement_id: a.agreement_id, vat_id: a.vat_id, description: a.description, amount: a.amount, ref: 'nudge|' + a.agreement_id + '|' + $today.toFormat('yyyy-MM') })) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        1200,
+        190
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5
+    },
+    {
+      "id": "3b403b29-1237-45b7-83e9-2a4e8e4bba5a",
+      "name": "One row per missing invoice",
+      "parameters": {
+        "fieldToSplitOut": "missing",
+        "options": {}
+      },
+      "position": [
+        1500,
+        190
+      ],
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "c3344406-2f8e-4e9a-8762-58d16961911c",
+      "maxTries": 3,
+      "name": "Not nudged yet",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_outbox",
+          "mode": "name",
+          "value": "pd_outbox"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "ref",
+              "keyValue": "={{ $json.ref }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "rowNotExists",
+        "resource": "row"
+      },
+      "position": [
+        1800,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "ff617097-3f5b-40a2-83cf-20e1400530a6",
+      "maxTries": 3,
+      "name": "Nudge the clerk",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "attempts": 0,
+            "created_at": "={{ $now.toISO() }}",
+            "recipient": "={{ 'ap.clerk@halcyon.example' }}",
+            "ref": "={{ $json.ref }}",
+            "status": "={{ 'queued' }}",
+            "text": "={{ 'No invoice yet this month for agreement ' + $json.agreement_id + ' (' + $json.description + ', EUR ' + $json.amount + ', supplier ' + $json.vat_id + '). Chase the supplier, or end the agreement if it stopped.' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_outbox",
+          "mode": "name",
+          "value": "pd_outbox"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        2100,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "110af3a3-ac26-4920-87ab-ba17f12e91d3",
+      "maxTries": 3,
+      "name": "Audit nudge",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "actor": "={{ 'desk' }}",
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'agreement' }}",
+            "entity_id": "={{ $('Not nudged yet').item.json.agreement_id }}",
+            "event": "={{ 'nudged_missing_invoice' }}",
+            "from_status": "={{ '' }}",
+            "note": "={{ $('Not nudged yet').item.json.ref }}",
+            "to_status": "={{ '' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_audit",
+          "mode": "name",
+          "value": "pd_audit"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        2400,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "8e0ae758-2442-4832-80fa-a9e15b7d59c3",
+      "name": "Mondays 09:00",
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        190
+      ],
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4
+    },
+    {
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "KNBDKNHk4V6I2mth",
+          "name": "Payables desk key"
+        }
+      },
+      "id": "2be2a4eb-c2f5-4fef-88cb-9066d6f15130",
+      "maxTries": 3,
+      "name": "Prepare the weekly run",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "contentType": "json",
+        "genericAuthType": "httpHeaderAuth",
+        "jsonBody": "={{ JSON.stringify({ prepared_by: 'schedule' }) }}",
+        "method": "POST",
+        "options": {
+          "timeout": 10000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "http://127.0.0.1:5678/webhook/pd-run-prepare"
+      },
+      "position": [
+        300,
+        380
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "waitBetweenTries": 1000
+    }
+  ],
+  "pinData": null,
+  "settings": {
+    "availableInMCP": true,
+    "errorWorkflow": "F7JBUCwst7zJWWNd",
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": true,
+    "timezone": "Europe/Athens"
+  }
+}

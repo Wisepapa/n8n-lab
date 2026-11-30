@@ -1,0 +1,3170 @@
+{
+  "connections": {
+    "Anything to pay?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "One item per payment",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 200 nothing to pay",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Ask finance manager to sign off": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reply 200 run prepared",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Ask the bank: payee check (VoP)": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Attach VoP answer",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Attach VoP answer": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Build pain.001 (all or nothing)",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Audit block at sign-off": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reply 409 changed since prepared",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Audit blocked run": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Tell finance manager: run blocked",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Audit four-eyes refusal (run)": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reply 403 four eyes (run)",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Audit invoice left out": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Tell clerk: left out",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Audit invoice sent": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Audit run sent",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Audit run cancelled": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reply 200 cancelled",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Audit run prepared": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Ask finance manager to sign off",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Audit run sent": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reply 200 sent",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Block run at sign-off": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Release blocked invoices",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Blocked?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Save blocked run",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Save run",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Build pain.001 (all or nothing)": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Blocked?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Cancel run": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Find invoices to release",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Cancel?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Cancel run",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Find run invoices",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find approved invoices": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Find suppliers",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find invoices to release": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Release invoices",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find open run": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Run already waiting?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find run": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Waiting for sign-off?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find run invoices": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Find suppliers now",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find sent invoices": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Audit invoice sent",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find suppliers": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Line up payments",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Find suppliers now": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Re-check before sending",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Hand file to bank (mock folder)": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark run sent",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Line up payments": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Anything to pay?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "List excluded": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "One row per excluded invoice",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "List included": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "One row per included invoice",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "List released (block)": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "One row per released invoice (block)",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "List released (cancel)": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "One row per released invoice (cancel)",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Make the XML file": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Hand file to bank (mock folder)",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark invoices sent": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Find sent invoices",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark run sent": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark invoices sent",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Not the preparer?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Cancel?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Audit four-eyes refusal (run)",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "One item per payment": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Ask the bank: payee check (VoP)",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "One row per excluded invoice": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Take invoice out of run",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "One row per included invoice": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Put invoice in run",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "One row per released invoice (block)": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Audit invoice released (block)",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "One row per released invoice (cancel)": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Audit invoice released (cancel)",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Put invoice in run": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Audit invoice in run",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Re-check before sending": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Safe to send?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Receive run request": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Valid run request?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Receive sign-off": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Valid sign-off?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Release blocked invoices": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Audit block at sign-off",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Release invoices": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Audit run cancelled",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Reply 200 cancelled": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "List released (cancel)",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Reply 200 run prepared": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "List included",
+            "type": "main"
+          },
+          {
+            "index": 0,
+            "node": "List excluded",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Reply 409 changed since prepared": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "List released (block)",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Run already waiting?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reply 409 run waiting",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Find approved invoices",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Safe to send?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Make the XML file",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Block run at sign-off",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Save blocked run": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Audit blocked run",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Save run": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Audit run prepared",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Take invoice out of run": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Audit invoice left out",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Tell finance manager: run blocked": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Reply 422 run blocked",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 500 storage failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Valid run request?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Find open run",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 400 invalid run request",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Valid sign-off?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Find run",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 400 invalid sign-off",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Waiting for sign-off?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Not the preparer?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Reply 409 not waiting",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "C9eGfkzhTtaLFCAU",
+  "name": "payables-run",
+  "nodes": [
+    {
+      "id": "352e3d6b-da75-4b83-8f55-dd826d6bdc3f",
+      "name": "Note: run",
+      "parameters": {
+        "content": "## Payables desk: the payment run\n**Prepare** (`pd-run-prepare`; Mondays 09:00 via the sweeper): takes every approved invoice, pays the IBAN **from the register** (not the invoice), asks the bank's payee-name check (VoP; here the MOCK bank) for each payment, and leaves out anything that isn't a MATCH. Then it checks every payment and builds one pain.001.001.09. **One invalid payment blocks the whole run**: no file is half-made.\n\n**Sign off** (`pd-run-signoff`): a person other than the preparer (**403** otherwise). Before sending, it re-checks every supplier's status and IBAN; any change since preparing blocks the run. The file goes to `bank-mock/outbox/`, a folder standing in for the bank's file channel (**MOCK**).",
+        "height": 320,
+        "width": 760
+      },
+      "position": [
+        -700,
+        -360
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "KNBDKNHk4V6I2mth",
+          "name": "Payables desk key"
+        }
+      },
+      "id": "a748e0ae-15da-4a4b-865e-989ca018079c",
+      "name": "Receive run request",
+      "parameters": {
+        "authentication": "headerAuth",
+        "httpMethod": "POST",
+        "options": {},
+        "path": "pd-run-prepare",
+        "responseMode": "responseNode"
+      },
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "webhookId": "2f361a19-6ef7-466d-832a-9b6b0262b711"
+    },
+    {
+      "id": "3a1af60c-e598-4c05-8313-91ffb8dcdf71",
+      "name": "Valid run request?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "87268004-9a9d-4425-8dd0-4bc1e2cf04d1",
+              "leftValue": "={{ $json.body.prepared_by === 'schedule' || (typeof $json.body.prepared_by === 'string' && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test($json.body.prepared_by)) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        300,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "589e7921-e06c-41ed-866c-429367e2f050",
+      "maxTries": 3,
+      "name": "Find open run",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_runs",
+          "mode": "name",
+          "value": "pd_runs"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "status",
+              "keyValue": "={{ 'awaiting_signoff' }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "get",
+        "resource": "row"
+      },
+      "position": [
+        600,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "c56adc1a-7903-4de9-8f98-64adc846ce4c",
+      "name": "Run already waiting?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c8009560-a141-4678-8f96-fa943e76a1d3",
+              "leftValue": "={{ !!$json.id }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        900,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "9349eb4f-cfed-4ca1-8cce-dfc985dcefb1",
+      "maxTries": 3,
+      "name": "Find approved invoices",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_invoices",
+          "mode": "name",
+          "value": "pd_invoices"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "status",
+              "keyValue": "={{ 'approved' }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "get",
+        "resource": "row",
+        "returnAll": true
+      },
+      "position": [
+        1200,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "1d7d2d93-9a04-498d-8085-001f6818cbcb",
+      "maxTries": 3,
+      "name": "Find suppliers",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_suppliers",
+          "mode": "name",
+          "value": "pd_suppliers"
+        },
+        "operation": "get",
+        "resource": "row",
+        "returnAll": true
+      },
+      "position": [
+        1500,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "b1ae246d-b799-4e7c-88cc-4bc2c1b8f97f",
+      "name": "Line up payments",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ce60ab10-aa69-44e9-8517-2cf4e03d505b",
+              "name": "run_id",
+              "type": "string",
+              "value": "={{ 'RUN-' + $now.toFormat('yyyyMMdd-HHmmss') }}"
+            },
+            {
+              "id": "0c5a4404-7efd-43e3-87df-8fe42e9c2543",
+              "name": "prepared_by",
+              "type": "string",
+              "value": "={{ $('Receive run request').first().json.body.prepared_by.trim().toLowerCase() }}"
+            },
+            {
+              "id": "73e3477d-c7cc-42d1-8358-572e81d42f74",
+              "name": "payments",
+              "type": "array",
+              "value": "={{ (() => { const sup = Object.fromEntries($('Find suppliers').all().map(i => i.json).filter(s => s.id).map(s => [s.vat_id, s])); return $('Find approved invoices').all().map(i => i.json).filter(r => r.id).map(r => { const s = sup[r.vat_id] ?? {}; return { invoice_key: r.invoice_key, invoice_number: r.invoice_number, name: s.legal_name ?? r.supplier_name, iban: s.iban ?? '', amount: r.amount_due, currency: r.currency, due_date: r.due_date, reference: r.reference || r.invoice_number, supplier_ok: s.status === 'trusted' && s.iban === r.iban }; }); })() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        1800,
+        0
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5
+    },
+    {
+      "id": "150ec29e-8243-42e4-8070-86c89ef15bdb",
+      "name": "Anything to pay?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c5e633eb-1eba-4b2f-8dcc-d974a0f40571",
+              "leftValue": "={{ $json.payments.length > 0 }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        2100,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "id": "4318bafe-bd7b-4edd-8813-e0be0931749c",
+      "name": "One item per payment",
+      "parameters": {
+        "fieldToSplitOut": "payments",
+        "options": {}
+      },
+      "position": [
+        2400,
+        0
+      ],
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1
+    },
+    {
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "KNBDKNHk4V6I2mth",
+          "name": "Payables desk key"
+        }
+      },
+      "id": "ce5d9fd1-b474-4c85-89fd-5d3d21146245",
+      "maxTries": 3,
+      "name": "Ask the bank: payee check (VoP)",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "contentType": "json",
+        "genericAuthType": "httpHeaderAuth",
+        "jsonBody": "={{ JSON.stringify({ iban: $json.iban, name: $json.name }) }}",
+        "method": "POST",
+        "options": {
+          "timeout": 10000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "http://127.0.0.1:5678/webhook/pd-mock-bank-vop"
+      },
+      "position": [
+        2700,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "47406ae1-450a-4852-8ec6-336de6f9861e",
+      "name": "Attach VoP answer",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "890638e8-ce01-46b9-8ee8-8b882e60d5bc",
+              "name": "payment",
+              "type": "object",
+              "value": "={{ $('One item per payment').item.json }}"
+            },
+            {
+              "id": "b9a7ce5a-ed99-4dab-80b0-58a387be52be",
+              "name": "vop",
+              "type": "string",
+              "value": "={{ $json.result ?? 'NOT_POSSIBLE' }}"
+            },
+            {
+              "id": "2b8864ed-fc9b-4189-856b-253fb7aee73d",
+              "name": "vop_name",
+              "type": "string",
+              "value": "={{ $json.name ?? '' }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        3000,
+        0
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5
+    },
+    {
+      "id": "04f0d8e0-dc86-40c2-81e6-8fdc7c7f2a5c",
+      "name": "Build pain.001 (all or nothing)",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "jsCode": "// Why Code: n8n has no node that writes ISO 20022 XML, and the all-or-nothing rule needs every payment checked before\n// any file exists. Ported from invoice-to-iso20022: sepa/pain001.py (structure, EPC IG references), sepa/charset.py\n// (SEPA Latin set, EPC217-08 Greek table), iban.py (mod-97).\nconst DEBTOR = { name: 'Halcyon Instruments S.A.', iban: 'GR1601101250000000012300695', town: 'Athens', country: 'GR' };\nconst facts = $('Line up payments').first().json;\nconst runId = facts.run_id;\nconst today = $now.toISODate();\nconst LATIN = /^[A-Za-z0-9\\/\\-?:().,'+ ]$/;\nconst GREEK = {};\nconst gU = 'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ', gL = 'αβγδεζηθικλμνξοπρσςτυφχψω';\nconst lU = ['A','V','G','D','E','Z','I','TH','I','K','L','M','N','X','O','P','R','S','T','Y','F','CH','PS','O'];\nconst lL = ['a','v','g','d','e','z','i','th','i','k','l','m','n','x','o','p','r','s','s','t','y','f','ch','ps','o'];\n[...gU].forEach((c, i) => { GREEK[c] = lU[i]; });\n[...gL].forEach((c, i) => { GREEK[c] = lL[i]; });\nconst SENDER = { '€': 'E', '@': '(at)', '&': '+', '_': '-' };\nconst toLatin = (text) => {\n  let out = '';\n  for (const ch of String(text ?? '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')) {\n    if (LATIN.test(ch)) out += ch; else if (GREEK[ch]) out += GREEK[ch]; else if (SENDER[ch]) out += SENDER[ch]; else if (/\\s/.test(ch)) out += ' '; else out += '.';\n  }\n  return out.replace(/\\s+/g, ' ').trim();\n};\nconst ibanOk = (s) => {\n  if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$/.test(s)) return false;\n  const r = (s.slice(4) + s.slice(0, 4)).replace(/[A-Z]/g, (c) => String(c.charCodeAt(0) - 55));\n  let m = 0; for (const d of r) m = (m * 10 + Number(d)) % 97;\n  return m === 1;\n};\nconst esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst cents = (list) => list.reduce((s, t) => s + Math.round(t.amount * 100), 0);\nconst money = (c) => (c / 100).toFixed(2);\n\nconst included = [], excluded = [], problems = [];\nfor (const { json } of $input.all()) {\n  const p = json.payment;\n  if (!p.supplier_ok) { excluded.push({ invoice_key: p.invoice_key, invoice_number: p.invoice_number, reason: 'supplier_changed_since_approval' }); continue; }\n  if (json.vop !== 'MATCH') { excluded.push({ invoice_key: p.invoice_key, invoice_number: p.invoice_number, reason: 'vop_' + String(json.vop).toLowerCase(), bank_name: json.vop_name ?? null }); continue; }\n  const bad = [];\n  const name = toLatin(p.name).slice(0, 70);\n  if (!ibanOk(p.iban)) bad.push('IBAN ' + p.iban + ' fails the mod-97 check');\n  if (p.currency !== 'EUR') bad.push('currency ' + p.currency + ' is not EUR');\n  if (!(typeof p.amount === 'number' && p.amount > 0 && p.amount < 1e9) || Math.abs(p.amount * 100 - Math.round(p.amount * 100)) > 1e-6) bad.push('amount ' + p.amount + ' is not a positive amount in cents');\n  if (!name) bad.push('creditor name is empty in the SEPA character set');\n  if (bad.length) problems.push(p.invoice_number + ': ' + bad.join('; '));\n  included.push({ invoice_key: p.invoice_key, invoice_number: p.invoice_number, iban: p.iban, name, amount: p.amount,\n    e2e: 'PD' + p.invoice_key.slice(0, 20).toUpperCase(), date: p.due_date > today ? p.due_date : today, reference: toLatin(p.reference).slice(0, 140) });\n}\nconst total = money(cents(included));\nif (problems.length) return [{ json: { status: 'blocked', run_id: runId, problems, excluded, included: [], count: included.length, total, xml: '' } }];\nif (!included.length) return [{ json: { status: 'nothing_to_pay', run_id: runId, problems, excluded, included, count: 0, total: '0.00', xml: '' } }];\n\nconst byDate = {};\nfor (const t of included) (byDate[t.date] = byDate[t.date] ?? []).push(t);\nconst x = ['<?xml version=\"1.0\" encoding=\"UTF-8\"?>', '<Document xmlns=\"urn:iso:std:iso:20022:tech:xsd:pain.001.001.09\">', '<CstmrCdtTrfInitn>',\n  '<GrpHdr><MsgId>' + runId + '</MsgId><CreDtTm>' + $now.toFormat(\"yyyy-MM-dd'T'HH:mm:ss\") + '</CreDtTm><NbOfTxs>' + included.length + '</NbOfTxs><CtrlSum>' + total + '</CtrlSum><InitgPty><Nm>' + esc(toLatin(DEBTOR.name)) + '</Nm></InitgPty></GrpHdr>'];\nObject.keys(byDate).sort().forEach((d, n) => {\n  const g = byDate[d];\n  // IG 2.2 TRF only; IG 2.9 SEPA; IG 2.61 NOTPROVIDED when no BIC; IG 2.75 SLEV.\n  x.push('<PmtInf><PmtInfId>' + runId + '-' + (n + 1) + '</PmtInfId><PmtMtd>TRF</PmtMtd><NbOfTxs>' + g.length + '</NbOfTxs><CtrlSum>' + money(cents(g)) + '</CtrlSum>'\n    + '<PmtTpInf><SvcLvl><Cd>SEPA</Cd></SvcLvl></PmtTpInf><ReqdExctnDt><Dt>' + d + '</Dt></ReqdExctnDt>'\n    + '<Dbtr><Nm>' + esc(toLatin(DEBTOR.name)) + '</Nm><PstlAdr><TwnNm>' + DEBTOR.town + '</TwnNm><Ctry>' + DEBTOR.country + '</Ctry></PstlAdr></Dbtr>'\n    + '<DbtrAcct><Id><IBAN>' + DEBTOR.iban + '</IBAN></Id></DbtrAcct><DbtrAgt><FinInstnId><Othr><Id>NOTPROVIDED</Id></Othr></FinInstnId></DbtrAgt><ChrgBr>SLEV</ChrgBr>');\n  for (const t of g) x.push('<CdtTrfTxInf><PmtId><EndToEndId>' + t.e2e + '</EndToEndId></PmtId><Amt><InstdAmt Ccy=\"EUR\">' + money(Math.round(t.amount * 100)) + '</InstdAmt></Amt>'\n    + '<Cdtr><Nm>' + esc(t.name) + '</Nm></Cdtr><CdtrAcct><Id><IBAN>' + t.iban + '</IBAN></Id></CdtrAcct>'\n    + (t.reference ? '<RmtInf><Ustrd>' + esc(t.reference) + '</Ustrd></RmtInf>' : '') + '</CdtTrfTxInf>');\n  x.push('</PmtInf>');\n});\nx.push('</CstmrCdtTrfInitn>', '</Document>');\nreturn [{ json: { status: 'ready', run_id: runId, problems, excluded, included, count: included.length, total, xml: x.join('\\n') } }];",
+        "mode": "runOnceForAllItems"
+      },
+      "position": [
+        3300,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "846bdcdb-37ea-40ed-86fc-c92d5b365c3a",
+      "name": "Blocked?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "effc0789-ac7f-4800-84ac-abcfbad2abba",
+              "leftValue": "={{ $json.status === 'blocked' }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        3600,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "id": "f492eabe-48dc-4f71-89bd-5880523db6d0",
+      "maxTries": 3,
+      "name": "Save blocked run",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "count": "={{ $json.count }}",
+            "created_at": "={{ $now.toISO() }}",
+            "excluded": "={{ JSON.stringify($json.excluded) }}",
+            "prepared_by": "={{ $('Line up payments').first().json.prepared_by }}",
+            "problems": "={{ $json.problems.join(' | ') }}",
+            "run_id": "={{ $json.run_id }}",
+            "status": "={{ 'blocked' }}",
+            "total": "={{ Number($json.total) }}",
+            "xml": "={{ '' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_runs",
+          "mode": "name",
+          "value": "pd_runs"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        3900,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "8054a1c8-6f04-4be9-83d0-c3909204a24a",
+      "maxTries": 3,
+      "name": "Audit blocked run",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "actor": "={{ $('Line up payments').first().json.prepared_by }}",
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'run' }}",
+            "entity_id": "={{ $('Build pain.001 (all or nothing)').first().json.run_id }}",
+            "event": "={{ 'blocked' }}",
+            "from_status": "={{ '' }}",
+            "note": "={{ $('Build pain.001 (all or nothing)').first().json.problems.join(' | ') }}",
+            "to_status": "={{ 'blocked' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_audit",
+          "mode": "name",
+          "value": "pd_audit"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        4200,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "19cc74b9-000e-4f51-8c57-4216dd0b2fdf",
+      "maxTries": 3,
+      "name": "Tell finance manager: run blocked",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "attempts": 0,
+            "created_at": "={{ $now.toISO() }}",
+            "recipient": "={{ 'finance.manager@halcyon.example' }}",
+            "ref": "={{ 'run|' + $('Build pain.001 (all or nothing)').first().json.run_id }}",
+            "status": "={{ 'queued' }}",
+            "text": "={{ 'Payment run ' + $('Build pain.001 (all or nothing)').first().json.run_id + ' was NOT built: ' + $('Build pain.001 (all or nothing)').first().json.problems.join(' | ') + '. No file exists; nothing was sent. Fix the payment(s) and prepare again.' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_outbox",
+          "mode": "name",
+          "value": "pd_outbox"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        4500,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "74379d72-f8da-49b9-824e-dfcb55646116",
+      "name": "Reply 422 run blocked",
+      "parameters": {
+        "options": {
+          "responseCode": 422
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'blocked', run_id: $('Build pain.001 (all or nothing)').first().json.run_id, problems: $('Build pain.001 (all or nothing)').first().json.problems, excluded: $('Build pain.001 (all or nothing)').first().json.excluded }) }}"
+      },
+      "position": [
+        4800,
+        0
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "b2974436-cda5-4dab-8cd7-2caa583894df",
+      "maxTries": 3,
+      "name": "Save run",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "count": "={{ $json.count }}",
+            "created_at": "={{ $now.toISO() }}",
+            "excluded": "={{ JSON.stringify($json.excluded) }}",
+            "prepared_by": "={{ $('Line up payments').first().json.prepared_by }}",
+            "problems": "={{ '' }}",
+            "run_id": "={{ $json.run_id }}",
+            "status": "={{ $json.count > 0 ? 'awaiting_signoff' : 'nothing_to_pay' }}",
+            "total": "={{ Number($json.total) }}",
+            "xml": "={{ $json.xml }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_runs",
+          "mode": "name",
+          "value": "pd_runs"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        3900,
+        190
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "c3113fbb-c210-4dfb-8d43-dc6c8f8ff09e",
+      "maxTries": 3,
+      "name": "Audit run prepared",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "actor": "={{ $('Line up payments').first().json.prepared_by }}",
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'run' }}",
+            "entity_id": "={{ $('Build pain.001 (all or nothing)').first().json.run_id }}",
+            "event": "={{ 'prepared' }}",
+            "from_status": "={{ '' }}",
+            "note": "={{ $('Build pain.001 (all or nothing)').first().json.count + ' payments, EUR ' + $('Build pain.001 (all or nothing)').first().json.total + '; left out: ' + $('Build pain.001 (all or nothing)').first().json.excluded.length }}",
+            "to_status": "={{ $('Build pain.001 (all or nothing)').first().json.count > 0 ? 'awaiting_signoff' : 'nothing_to_pay' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_audit",
+          "mode": "name",
+          "value": "pd_audit"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        4200,
+        190
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "45577174-f192-493c-893e-e6e48a3a7307",
+      "maxTries": 3,
+      "name": "Ask finance manager to sign off",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "attempts": 0,
+            "created_at": "={{ $now.toISO() }}",
+            "recipient": "={{ 'finance.manager@halcyon.example' }}",
+            "ref": "={{ 'run|' + $('Build pain.001 (all or nothing)').first().json.run_id }}",
+            "status": "={{ 'queued' }}",
+            "text": "={{ 'Payment run ' + $('Build pain.001 (all or nothing)').first().json.run_id + ' is ready: ' + $('Build pain.001 (all or nothing)').first().json.count + ' payments, EUR ' + $('Build pain.001 (all or nothing)').first().json.total + '. ' + $('Build pain.001 (all or nothing)').first().json.excluded.length + ' left out (payee check or supplier change). Sign off as someone other than ' + $('Line up payments').first().json.prepared_by + '.' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_outbox",
+          "mode": "name",
+          "value": "pd_outbox"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        4500,
+        190
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "f1961b63-ea02-46a0-8ba2-0f197cb1c4e4",
+      "name": "Reply 200 run prepared",
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: $('Build pain.001 (all or nothing)').first().json.count > 0 ? 'awaiting_signoff' : 'nothing_to_pay', run_id: $('Build pain.001 (all or nothing)').first().json.run_id, count: $('Build pain.001 (all or nothing)').first().json.count, total: $('Build pain.001 (all or nothing)').first().json.total, excluded: $('Build pain.001 (all or nothing)').first().json.excluded }) }}"
+      },
+      "position": [
+        4800,
+        190
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "executeOnce": true,
+      "id": "39df1002-af40-44ce-8dbb-f81dbcf3fdde",
+      "name": "List included",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8d7899d9-9a1a-4e5f-84e2-19f03b64b6da",
+              "name": "included",
+              "type": "array",
+              "value": "={{ $('Build pain.001 (all or nothing)').first().json.included }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        5100,
+        0
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5
+    },
+    {
+      "id": "2b509de0-b11f-4261-83e3-a2f380b44940",
+      "name": "One row per included invoice",
+      "parameters": {
+        "fieldToSplitOut": "included",
+        "options": {}
+      },
+      "position": [
+        5400,
+        0
+      ],
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "a968cee2-d26d-4689-86ca-862f6cae0e90",
+      "maxTries": 3,
+      "name": "Put invoice in run",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "pay_iban": "={{ $('One row per included invoice').item.json.iban }}",
+            "run_id": "={{ $('Build pain.001 (all or nothing)').first().json.run_id }}",
+            "status": "={{ 'in_run' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_invoices",
+          "mode": "name",
+          "value": "pd_invoices"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "invoice_key",
+              "keyValue": "={{ $json.invoice_key }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "update",
+        "resource": "row"
+      },
+      "position": [
+        5700,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "e52acd84-8d3b-471d-8c61-56632e3e20a5",
+      "maxTries": 3,
+      "name": "Audit invoice in run",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "actor": "={{ 'desk' }}",
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'invoice' }}",
+            "entity_id": "={{ $('One row per included invoice').item.json.invoice_key }}",
+            "event": "={{ 'in_run' }}",
+            "from_status": "={{ 'approved' }}",
+            "note": "={{ $('Build pain.001 (all or nothing)').first().json.run_id }}",
+            "to_status": "={{ 'in_run' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_audit",
+          "mode": "name",
+          "value": "pd_audit"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        6000,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "dea8f908-0a26-486d-8b6d-7af92b4dd4a3",
+      "name": "List excluded",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a86e6e28-7bee-42e2-8f9d-409f222d05de",
+              "name": "excluded",
+              "type": "array",
+              "value": "={{ $('Build pain.001 (all or nothing)').first().json.excluded }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        5100,
+        190
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5
+    },
+    {
+      "id": "f0ca8dd2-6166-4fb7-85e1-30e7c5e752bb",
+      "name": "One row per excluded invoice",
+      "parameters": {
+        "fieldToSplitOut": "excluded",
+        "options": {}
+      },
+      "position": [
+        5400,
+        190
+      ],
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "2fcfded1-7e3a-4989-816c-60bb8af1dfaf",
+      "maxTries": 3,
+      "name": "Take invoice out of run",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "reasons": "={{ $('One row per excluded invoice').item.json.reason }}",
+            "status": "={{ 'exception' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_invoices",
+          "mode": "name",
+          "value": "pd_invoices"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "invoice_key",
+              "keyValue": "={{ $json.invoice_key }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "update",
+        "resource": "row"
+      },
+      "position": [
+        5700,
+        190
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "f0eb9702-4b50-4a25-8745-0e86fbd431ea",
+      "maxTries": 3,
+      "name": "Audit invoice left out",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "actor": "={{ 'desk' }}",
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'invoice' }}",
+            "entity_id": "={{ $('One row per excluded invoice').item.json.invoice_key }}",
+            "event": "={{ 'left_out_of_run' }}",
+            "from_status": "={{ 'approved' }}",
+            "note": "={{ $('One row per excluded invoice').item.json.reason + ($('One row per excluded invoice').item.json.bank_name ? '; bank has the name ' + $('One row per excluded invoice').item.json.bank_name : '') }}",
+            "to_status": "={{ 'exception' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_audit",
+          "mode": "name",
+          "value": "pd_audit"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        6000,
+        190
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "3bb0ed18-ffb2-4c09-8370-b7bb0cf39850",
+      "maxTries": 3,
+      "name": "Tell clerk: left out",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "attempts": 0,
+            "created_at": "={{ $now.toISO() }}",
+            "recipient": "={{ 'ap.clerk@halcyon.example' }}",
+            "ref": "={{ 'left_out|' + $('One row per excluded invoice').item.json.invoice_key }}",
+            "status": "={{ 'queued' }}",
+            "text": "={{ 'Invoice ' + $('One row per excluded invoice').item.json.invoice_number + ' was left out of run ' + $('Build pain.001 (all or nothing)').first().json.run_id + ': ' + $('One row per excluded invoice').item.json.reason + '. Check the payee with the supplier on the number on file.' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_outbox",
+          "mode": "name",
+          "value": "pd_outbox"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        6300,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "a88ee6c2-4502-48f2-8df8-408e3a4490c3",
+      "name": "Reply 200 nothing to pay",
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'nothing_to_pay', count: 0 }) }}"
+      },
+      "position": [
+        2400,
+        190
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "69ad262d-33f9-4c39-8238-925478564c7c",
+      "name": "Reply 409 run waiting",
+      "parameters": {
+        "options": {
+          "responseCode": 409
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'run_waiting', message: 'A run is already waiting for sign-off. Sign or cancel it first.', run_id: $json.run_id }) }}"
+      },
+      "position": [
+        1200,
+        190
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "db043b0c-8484-4dc9-8c26-ec66e1a2c32b",
+      "name": "Reply 400 invalid run request",
+      "parameters": {
+        "options": {
+          "responseCode": 400
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'validation_error', expected: { prepared_by: 'email' } }) }}"
+      },
+      "position": [
+        600,
+        190
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "KNBDKNHk4V6I2mth",
+          "name": "Payables desk key"
+        }
+      },
+      "id": "44e1befd-8186-4296-8dd7-b486c8983950",
+      "name": "Receive sign-off",
+      "parameters": {
+        "authentication": "headerAuth",
+        "httpMethod": "POST",
+        "options": {},
+        "path": "pd-run-signoff",
+        "responseMode": "responseNode"
+      },
+      "position": [
+        0,
+        190
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "webhookId": "69a168fd-e7ea-4456-88ca-e07bd0b3743b"
+    },
+    {
+      "id": "e7c50459-c6ee-4582-89ce-2757ddd76820",
+      "name": "Valid sign-off?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "655a3ec3-134c-4696-8298-2baf818ce766",
+              "leftValue": "={{ typeof $json.body.run_id === 'string' && $json.body.run_id.startsWith('RUN-') }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "0f587bf5-c725-4a1f-8c02-76e9d5d4f49e",
+              "leftValue": "={{ (typeof $json.body.signed_by === 'string' && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test($json.body.signed_by)) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "d3ac6df2-ea8b-425c-81a3-bc79fbc223d2",
+              "leftValue": "={{ ['sign', 'cancel'].includes($json.body.decision) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        300,
+        190
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "alwaysOutputData": true,
+      "id": "74ac2ee7-e331-4975-814b-577c40054f12",
+      "maxTries": 3,
+      "name": "Find run",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_runs",
+          "mode": "name",
+          "value": "pd_runs"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "run_id",
+              "keyValue": "={{ $json.body.run_id }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "get",
+        "resource": "row"
+      },
+      "position": [
+        600,
+        380
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "5ae93d93-8f12-4338-8bb0-ad2ada92c993",
+      "name": "Waiting for sign-off?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "09b86f7e-c151-426b-8a18-c5c9b6624ccb",
+              "leftValue": "={{ !!$json.id && $json.status === 'awaiting_signoff' }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        900,
+        190
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "id": "ee8b4e09-6a38-4c4f-8e3a-9581f70440a6",
+      "name": "Not the preparer?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "73eef95b-a6a6-49c2-873b-d2624229a9f2",
+              "leftValue": "={{ $('Receive sign-off').first().json.body.signed_by.trim().toLowerCase() !== $json.prepared_by }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        1200,
+        380
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "id": "42816042-54ea-49e5-8669-3117157b6b0f",
+      "name": "Cancel?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "e097c815-2f4c-4f61-8a42-53c9c1619770",
+              "leftValue": "={{ $('Receive sign-off').first().json.body.decision === 'cancel' }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        1500,
+        190
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "id": "27c05076-a3e5-42b4-8d8a-14719a40ad40",
+      "maxTries": 3,
+      "name": "Cancel run",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "signed_at": "={{ $now.toISO() }}",
+            "signed_by": "={{ $('Receive sign-off').first().json.body.signed_by.trim().toLowerCase() }}",
+            "status": "={{ 'cancelled' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_runs",
+          "mode": "name",
+          "value": "pd_runs"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "run_id",
+              "keyValue": "={{ $('Find run').first().json.run_id }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "update",
+        "resource": "row"
+      },
+      "position": [
+        1800,
+        190
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "05fbe0f9-6524-4a3d-8fa5-de540216b665",
+      "maxTries": 3,
+      "name": "Release invoices",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "pay_iban": "={{ '' }}",
+            "run_id": "={{ '' }}",
+            "status": "={{ 'approved' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_invoices",
+          "mode": "name",
+          "value": "pd_invoices"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "run_id",
+              "keyValue": "={{ $('Find run').first().json.run_id }}"
+            },
+            {
+              "condition": "eq",
+              "keyName": "status",
+              "keyValue": "={{ 'in_run' }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "update",
+        "resource": "row"
+      },
+      "position": [
+        2400,
+        380
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "05964e96-b6b7-4bbd-8d7e-ed8511c24633",
+      "maxTries": 3,
+      "name": "Audit run cancelled",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "actor": "={{ $('Receive sign-off').first().json.body.signed_by.trim().toLowerCase() }}",
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'run' }}",
+            "entity_id": "={{ $('Find run').first().json.run_id }}",
+            "event": "={{ 'cancelled' }}",
+            "from_status": "={{ 'awaiting_signoff' }}",
+            "note": "={{ 'invoices back to approved' }}",
+            "to_status": "={{ 'cancelled' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_audit",
+          "mode": "name",
+          "value": "pd_audit"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        2700,
+        190
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "c2d99571-00ca-488c-8347-3ec2a9ee29fa",
+      "name": "Reply 200 cancelled",
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'cancelled', run_id: $('Find run').first().json.run_id }) }}"
+      },
+      "position": [
+        3000,
+        190
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "8d6b50b0-8304-4800-8ff0-688f8030396c",
+      "maxTries": 3,
+      "name": "Find invoices to release",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_invoices",
+          "mode": "name",
+          "value": "pd_invoices"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "run_id",
+              "keyValue": "={{ $('Find run').first().json.run_id }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "get",
+        "resource": "row",
+        "returnAll": true
+      },
+      "position": [
+        2100,
+        190
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "8df28ee1-1938-4cfd-85ff-273c6eb4990c",
+      "name": "List released (cancel)",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5dc7b82e-491f-4ca6-8d43-a030520dc4b5",
+              "name": "released",
+              "type": "array",
+              "value": "={{ $('Find invoices to release').all().map(i => i.json).filter(r => r.id && r.status === 'in_run').map(r => ({ invoice_key: r.invoice_key })) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        3300,
+        190
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5
+    },
+    {
+      "id": "0de030a3-6039-4d49-8fc7-72f3ad751450",
+      "name": "One row per released invoice (cancel)",
+      "parameters": {
+        "fieldToSplitOut": "released",
+        "options": {}
+      },
+      "position": [
+        3600,
+        190
+      ],
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "c2d3dd90-d381-4c9d-83eb-38c103095633",
+      "maxTries": 3,
+      "name": "Audit invoice released (cancel)",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "actor": "={{ $('Receive sign-off').first().json.body.signed_by.trim().toLowerCase() }}",
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'invoice' }}",
+            "entity_id": "={{ $json.invoice_key }}",
+            "event": "={{ 'released_from_run' }}",
+            "from_status": "={{ 'in_run' }}",
+            "note": "={{ 'run ' + $('Find run').first().json.run_id + ' cancelled' }}",
+            "to_status": "={{ 'approved' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_audit",
+          "mode": "name",
+          "value": "pd_audit"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        3900,
+        380
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "acd290a6-01bb-4406-8bdc-b3269c01639b",
+      "name": "List released (block)",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6bf3d47a-33d5-4347-8085-21119b83620c",
+              "name": "released",
+              "type": "array",
+              "value": "={{ $('Find run invoices').all().map(i => i.json).filter(r => r.id && r.status === 'in_run').map(r => ({ invoice_key: r.invoice_key })) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        4200,
+        380
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5
+    },
+    {
+      "id": "9ce45edf-558d-442c-8826-1cc7447c7778",
+      "name": "One row per released invoice (block)",
+      "parameters": {
+        "fieldToSplitOut": "released",
+        "options": {}
+      },
+      "position": [
+        4500,
+        380
+      ],
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "11ab27c6-fdfd-418d-83b3-3ba65f78fe96",
+      "maxTries": 3,
+      "name": "Audit invoice released (block)",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "actor": "={{ 'desk' }}",
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'invoice' }}",
+            "entity_id": "={{ $json.invoice_key }}",
+            "event": "={{ 'released_from_run' }}",
+            "from_status": "={{ 'in_run' }}",
+            "note": "={{ 'run ' + $('Find run').first().json.run_id + ' blocked at sign-off: ' + $('Re-check before sending').first().json.problems.join(' | ') }}",
+            "to_status": "={{ 'approved' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_audit",
+          "mode": "name",
+          "value": "pd_audit"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        4800,
+        380
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "23551533-8bf2-4b20-8b47-2de5214696a8",
+      "maxTries": 3,
+      "name": "Find run invoices",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_invoices",
+          "mode": "name",
+          "value": "pd_invoices"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "run_id",
+              "keyValue": "={{ $('Find run').first().json.run_id }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "get",
+        "resource": "row",
+        "returnAll": true
+      },
+      "position": [
+        1800,
+        380
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "7ccc9669-87f0-401a-888e-81ab76fdccdb",
+      "maxTries": 3,
+      "name": "Find suppliers now",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_suppliers",
+          "mode": "name",
+          "value": "pd_suppliers"
+        },
+        "operation": "get",
+        "resource": "row",
+        "returnAll": true
+      },
+      "position": [
+        2100,
+        380
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "529c79f5-99ee-4ad1-8c13-29cae07afdf7",
+      "name": "Re-check before sending",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8f67dd02-d1ba-4f87-8777-281f471f7b95",
+              "name": "run_id",
+              "type": "string",
+              "value": "={{ $('Find run').first().json.run_id }}"
+            },
+            {
+              "id": "6cd01dac-b0e8-41ad-8135-3a1206de5d93",
+              "name": "xml",
+              "type": "string",
+              "value": "={{ $('Find run').first().json.xml }}"
+            },
+            {
+              "id": "a4b15ee0-b9b8-409e-8371-ae063cfb2018",
+              "name": "problems",
+              "type": "array",
+              "value": "={{ (() => { const run = $('Find run').first().json; const sup = Object.fromEntries($('Find suppliers now').all().map(i => i.json).filter(s => s.id).map(s => [s.vat_id, s])); const inv = $('Find run invoices').all().map(i => i.json).filter(r => r.id); const p = []; if (inv.length !== run.count) p.push('the run had ' + run.count + ' payments; ' + inv.length + ' are still in it'); for (const r of inv) { const s = sup[r.vat_id] ?? {}; if (r.status !== 'in_run') p.push(r.invoice_number + ': status is ' + r.status); if (s.status !== 'trusted') p.push(r.invoice_number + ': supplier is ' + (s.status ?? 'missing')); if (s.iban !== r.pay_iban) p.push(r.invoice_number + ': the register IBAN changed after the run was prepared'); } return p; })() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        2400,
+        570
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5
+    },
+    {
+      "id": "37553a15-9add-41cc-8e73-4ee127331323",
+      "name": "Safe to send?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "bb44b65f-7ad8-4073-89dc-6d3da26624e1",
+              "leftValue": "={{ $json.problems.length === 0 }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        2700,
+        380
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "id": "75b9da4c-958d-4430-85e2-f739ae28deb5",
+      "name": "Make the XML file",
+      "parameters": {
+        "operation": "toText",
+        "options": {
+          "fileName": "={{ $json.run_id + '.xml' }}"
+        },
+        "sourceProperty": "xml"
+      },
+      "position": [
+        3000,
+        380
+      ],
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "bd5fe13e-1259-4396-8e18-b9c27a860b62",
+      "maxTries": 3,
+      "name": "Hand file to bank (mock folder)",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "dataPropertyName": "data",
+        "fileName": "={{ 'bank-mock/outbox/' + $('Find run').first().json.run_id + '.xml' }}",
+        "operation": "write",
+        "options": {}
+      },
+      "position": [
+        3300,
+        380
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "bbe012f2-96e7-4f51-8051-5475224e84bc",
+      "maxTries": 3,
+      "name": "Mark run sent",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "file_name": "={{ 'bank-mock/outbox/' + $('Find run').first().json.run_id + '.xml' }}",
+            "signed_at": "={{ $now.toISO() }}",
+            "signed_by": "={{ $('Receive sign-off').first().json.body.signed_by.trim().toLowerCase() }}",
+            "status": "={{ 'sent' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_runs",
+          "mode": "name",
+          "value": "pd_runs"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "run_id",
+              "keyValue": "={{ $('Find run').first().json.run_id }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "update",
+        "resource": "row"
+      },
+      "position": [
+        3600,
+        380
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "6c77a70b-f361-425f-8bf0-4dc215579e56",
+      "maxTries": 3,
+      "name": "Mark invoices sent",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "paid_at": "={{ $now.toISO() }}",
+            "status": "={{ 'sent_to_bank' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_invoices",
+          "mode": "name",
+          "value": "pd_invoices"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "run_id",
+              "keyValue": "={{ $('Find run').first().json.run_id }}"
+            },
+            {
+              "condition": "eq",
+              "keyName": "status",
+              "keyValue": "={{ 'in_run' }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "update",
+        "resource": "row"
+      },
+      "position": [
+        3900,
+        570
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "1f505a6e-491b-4617-8def-8b5aef6360b5",
+      "maxTries": 3,
+      "name": "Find sent invoices",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_invoices",
+          "mode": "name",
+          "value": "pd_invoices"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "run_id",
+              "keyValue": "={{ $('Find run').first().json.run_id }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "get",
+        "resource": "row",
+        "returnAll": true
+      },
+      "position": [
+        4200,
+        570
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "2a2b91cb-0fac-441c-855d-05eb50b90c5a",
+      "maxTries": 3,
+      "name": "Audit invoice sent",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "actor": "={{ $('Receive sign-off').first().json.body.signed_by.trim().toLowerCase() }}",
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'invoice' }}",
+            "entity_id": "={{ $json.invoice_key }}",
+            "event": "={{ 'sent_to_bank' }}",
+            "from_status": "={{ 'in_run' }}",
+            "note": "={{ $('Find run').first().json.run_id }}",
+            "to_status": "={{ 'sent_to_bank' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_audit",
+          "mode": "name",
+          "value": "pd_audit"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        4500,
+        570
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "7ded5397-067b-45e0-8c24-7bac67fd0986",
+      "maxTries": 3,
+      "name": "Audit run sent",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "actor": "={{ $('Receive sign-off').first().json.body.signed_by.trim().toLowerCase() }}",
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'run' }}",
+            "entity_id": "={{ $('Find run').first().json.run_id }}",
+            "event": "={{ 'sent' }}",
+            "from_status": "={{ 'awaiting_signoff' }}",
+            "note": "={{ $('Find run').first().json.count + ' payments, EUR ' + $('Find run').first().json.total }}",
+            "to_status": "={{ 'sent' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_audit",
+          "mode": "name",
+          "value": "pd_audit"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        4800,
+        570
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "c0aabd06-ef60-4ef5-8a80-f7069f86753b",
+      "name": "Reply 200 sent",
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'sent', run_id: $('Find run').first().json.run_id, file: 'bank-mock/outbox/' + $('Find run').first().json.run_id + '.xml', count: $('Find run').first().json.count, total: $('Find run').first().json.total }) }}"
+      },
+      "position": [
+        5100,
+        380
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "1f31fa49-5afb-4196-83e4-c8cad4d55e05",
+      "maxTries": 3,
+      "name": "Block run at sign-off",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "problems": "={{ $json.problems.join(' | ') }}",
+            "status": "={{ 'blocked' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_runs",
+          "mode": "name",
+          "value": "pd_runs"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "run_id",
+              "keyValue": "={{ $('Find run').first().json.run_id }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "update",
+        "resource": "row"
+      },
+      "position": [
+        3000,
+        570
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "2f2919ef-d8fd-453a-8370-41ee5f55ba1c",
+      "maxTries": 3,
+      "name": "Release blocked invoices",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "pay_iban": "={{ '' }}",
+            "run_id": "={{ '' }}",
+            "status": "={{ 'approved' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_invoices",
+          "mode": "name",
+          "value": "pd_invoices"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "run_id",
+              "keyValue": "={{ $('Find run').first().json.run_id }}"
+            },
+            {
+              "condition": "eq",
+              "keyName": "status",
+              "keyValue": "={{ 'in_run' }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "update",
+        "resource": "row"
+      },
+      "position": [
+        3300,
+        570
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "afb2f242-f1a3-4007-8077-9138c246e1bb",
+      "maxTries": 3,
+      "name": "Audit block at sign-off",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "actor": "={{ $('Receive sign-off').first().json.body.signed_by.trim().toLowerCase() }}",
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'run' }}",
+            "entity_id": "={{ $('Find run').first().json.run_id }}",
+            "event": "={{ 'blocked_at_signoff' }}",
+            "from_status": "={{ 'awaiting_signoff' }}",
+            "note": "={{ $('Re-check before sending').first().json.problems.join(' | ') }}",
+            "to_status": "={{ 'blocked' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_audit",
+          "mode": "name",
+          "value": "pd_audit"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        3600,
+        570
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "executeOnce": true,
+      "id": "56fdc414-7130-4077-8db1-bd82436d2a33",
+      "name": "Reply 409 changed since prepared",
+      "parameters": {
+        "options": {
+          "responseCode": 409
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'blocked', run_id: $('Find run').first().json.run_id, problems: $('Re-check before sending').first().json.problems }) }}"
+      },
+      "position": [
+        3900,
+        760
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "805f3002-5f1a-4ab3-843b-2fe9201c7bfc",
+      "maxTries": 3,
+      "name": "Audit four-eyes refusal (run)",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "actor": "={{ $('Receive sign-off').first().json.body.signed_by.trim().toLowerCase() }}",
+            "at": "={{ $now.toISO() }}",
+            "entity": "={{ 'run' }}",
+            "entity_id": "={{ $('Find run').first().json.run_id }}",
+            "event": "={{ 'four_eyes_refused' }}",
+            "from_status": "={{ 'awaiting_signoff' }}",
+            "note": "={{ 'the preparer tried to sign their own run' }}",
+            "to_status": "={{ 'awaiting_signoff' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_audit",
+          "mode": "name",
+          "value": "pd_audit"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        1500,
+        380
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "b46dbb21-ce97-487a-85b1-559b1ca36430",
+      "name": "Reply 403 four eyes (run)",
+      "parameters": {
+        "options": {
+          "responseCode": 403
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'four_eyes', message: 'The person who prepared a run cannot sign it off.' }) }}"
+      },
+      "position": [
+        1800,
+        570
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "f9b157a4-fa3d-47eb-8f41-ad95dbb660d9",
+      "name": "Reply 409 not waiting",
+      "parameters": {
+        "options": {
+          "responseCode": 409
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'not_awaiting_signoff', current_status: $json.status ?? 'not_found' }) }}"
+      },
+      "position": [
+        1200,
+        570
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "62038408-269c-4c01-8585-5905652c6dcf",
+      "name": "Reply 400 invalid sign-off",
+      "parameters": {
+        "options": {
+          "responseCode": 400
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'validation_error', expected: { run_id: 'RUN-...', signed_by: 'email', decision: 'sign | cancel' } }) }}"
+      },
+      "position": [
+        600,
+        570
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    },
+    {
+      "id": "b6d036d7-1d10-44c0-869b-4a4283f0c432",
+      "name": "Reply 500 storage failed",
+      "parameters": {
+        "options": {
+          "responseCode": 500
+        },
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'internal_error', message: 'Not stored. Retry with the same body.' }) }}"
+      },
+      "position": [
+        0,
+        380
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5
+    }
+  ],
+  "pinData": null,
+  "settings": {
+    "availableInMCP": true,
+    "errorWorkflow": "F7JBUCwst7zJWWNd",
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": true,
+    "timezone": "Europe/Athens"
+  }
+}

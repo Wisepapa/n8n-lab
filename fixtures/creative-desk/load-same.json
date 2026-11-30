@@ -1,0 +1,1 @@
+{ "client": "Race Test Co", "title": "Same request twenty times at once", "deliverable": "video", "deadline": "{{today+5}}", "brief": "Identical body sent concurrently to prove duplicates collapse into one row.", "requested_by": "race@test.example" }

@@ -1,0 +1,74 @@
+{
+  "name": "lab-smoke",
+  "nodes": [
+    {
+      "id": "a1f0c6c2-0b7e-4d0e-9a51-1c2d3e4f5a01",
+      "name": "Receive lead",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [0, 0],
+      "webhookId": "5b0e7f3a-6f0a-4c39-9d1e-0a6a3c1b2d01",
+      "parameters": { "httpMethod": "POST", "path": "lab-smoke", "responseMode": "responseNode", "options": {} }
+    },
+    {
+      "id": "a1f0c6c2-0b7e-4d0e-9a51-1c2d3e4f5a02",
+      "name": "Has email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [220, 0],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": { "version": 2, "leftValue": "", "caseSensitive": true, "typeValidation": "loose" },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c0d1e2f3-0000-4000-8000-000000000001",
+              "operator": { "type": "string", "operation": "regex" },
+              "leftValue": "={{ $json.body.email }}",
+              "rightValue": "^\\s*[^@\\s]+@[^@\\s]+\\.[^@\\s]+\\s*$"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a1f0c6c2-0b7e-4d0e-9a51-1c2d3e4f5a03",
+      "name": "Normalise lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [440, -100],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            { "id": "d0d1e2f3-0000-4000-8000-000000000001", "name": "email", "type": "string", "value": "={{ $json.body.email.trim().toLowerCase() }}" },
+            { "id": "d0d1e2f3-0000-4000-8000-000000000002", "name": "source", "type": "string", "value": "={{ $json.body.source || 'unknown' }}" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a1f0c6c2-0b7e-4d0e-9a51-1c2d3e4f5a04",
+      "name": "Reply accepted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [660, -100],
+      "parameters": { "respondWith": "json", "responseBody": "={{ JSON.stringify({ ok: true, email: $json.email, source: $json.source }) }}", "options": {} }
+    },
+    {
+      "id": "a1f0c6c2-0b7e-4d0e-9a51-1c2d3e4f5a05",
+      "name": "Reply rejected",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [440, 100],
+      "parameters": { "respondWith": "json", "responseBody": "{ \"ok\": false, \"error\": \"a valid email is required\" }", "options": { "responseCode": 400 } }
+    }
+  ],
+  "connections": {
+    "Receive lead": { "main": [[{ "node": "Has email?", "type": "main", "index": 0 }]] },
+    "Has email?": { "main": [[{ "node": "Normalise lead", "type": "main", "index": 0 }], [{ "node": "Reply rejected", "type": "main", "index": 0 }]] },
+    "Normalise lead": { "main": [[{ "node": "Reply accepted", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

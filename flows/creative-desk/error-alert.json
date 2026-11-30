@@ -1,0 +1,79 @@
+{
+  "name": "creative-desk-error-alert",
+  "nodes": [
+    {
+      "id": "c0de0003-0000-4000-8000-000000000001",
+      "name": "On workflow error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "c0de0003-0000-4000-8000-000000000002",
+      "name": "Log the error",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [220, 0],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": { "__rl": true, "mode": "name", "value": "ops_errors", "cachedResultName": "ops_errors" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "workflow": "={{ $json.workflow?.name ?? 'unknown workflow' }}",
+            "node": "={{ $json.execution?.lastNodeExecuted ?? $json.trigger?.error?.node?.name ?? 'unknown node' }}",
+            "message": "={{ ($json.execution?.error?.message ?? $json.trigger?.error?.message ?? 'no message').slice(0, 1000) }}",
+            "execution_url": "={{ $json.execution?.url ?? '' }}",
+            "at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c0de0003-0000-4000-8000-000000000003",
+      "name": "Alert ops in Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [440, 0],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": { "__rl": true, "mode": "name", "value": "#ops-alerts" },
+        "text": "=:rotating_light: *{{ $('On workflow error').item.json.workflow?.name ?? 'A workflow' }}* failed at *{{ $('On workflow error').item.json.execution?.lastNodeExecuted ?? 'its trigger' }}*\n> {{ ($('On workflow error').item.json.execution?.error?.message ?? $('On workflow error').item.json.trigger?.error?.message ?? 'no message').slice(0, 300) }}\n{{ $('On workflow error').item.json.execution?.url ? '<' + $('On workflow error').item.json.execution.url + '|Open the failed run>' : '' }}",
+        "otherOptions": { "includeLinkToWorkflow": false }
+      }
+    },
+    {
+      "id": "c0de0003-0000-4000-8000-000000000004",
+      "name": "Note: why this order",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [0, -240],
+      "parameters": {
+        "width": 660,
+        "height": 200,
+        "content": "## Creative desk: error alert\nCatches whatever the per-node error branches in intake and worker don't: a crash between nodes, a trigger failure, a node nobody wired.\n\n**Log first, then Slack.** If Slack is the thing that's down, the alert fails, but the row in `ops_errors` already holds workflow, node, message and the link to the failed run. The log step continues on failure so a storage problem never blocks the alert."
+      }
+    }
+  ],
+  "connections": {
+    "On workflow error": { "main": [[{ "node": "Log the error", "type": "main", "index": 0 }]] },
+    "Log the error": { "main": [[{ "node": "Alert ops in Slack", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

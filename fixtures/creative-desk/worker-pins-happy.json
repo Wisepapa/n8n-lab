@@ -1,0 +1,12 @@
+{
+  "Every minute": [{ "json": { "timestamp": "2026-11-30T12:00:00.000Z", "Readable date": "November 30th 2026, 12:00:00 pm" } }],
+  "Write creative brief": [
+    { "json": { "output": { "objective": "Drive launch-day visits for the new oat latte with a 2-for-1 offer.", "audience": "Students and young professionals in Toronto who buy coffee on the go.", "key_message": "Winter's warmest new latte, two for one on 5 December.", "deliverables": ["3 Instagram feed posts, 1080x1350", "1 Instagram story, 1080x1920"], "tone": "warm, cosy, a little playful", "open_questions": ["Which store locations run the 2-for-1?", "Do we have product photography, or is a shoot needed?"] } } },
+    { "json": { "output": { "objective": "Announce holiday hours and gift cards to existing customers.", "audience": "Northwind loyalty members on the email list.", "key_message": "Give the gift of coffee this season.", "deliverables": ["1 HTML email, 600px wide"], "tone": "festive, clear, brief", "open_questions": ["What are the exact holiday hours per store?"] } } }
+  ],
+  "Create Notion card": [
+    { "json": { "id": "11111111-2222-3333-4444-555555555501", "url": "https://www.notion.so/demo-oat-latte-card" } },
+    { "json": { "id": "11111111-2222-3333-4444-555555555502", "url": "https://www.notion.so/demo-holiday-email-card" } }
+  ],
+  "Post Slack handoff": [ { "json": { "ok": true, "ts": "1764500000.000100" } }, { "json": { "ok": true, "ts": "1764500000.000200" } } ]
+}

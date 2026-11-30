@@ -1,0 +1,128 @@
+{
+  "connections": {
+    "Log the error": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Alert ops in Slack",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "On workflow error": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Log the error",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "ZiD2Bw2iHgTQAFCo",
+  "name": "creative-desk-error-alert",
+  "nodes": [
+    {
+      "id": "c0de0003-0000-4000-8000-000000000001",
+      "name": "On workflow error",
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1
+    },
+    {
+      "id": "c0de0003-0000-4000-8000-000000000002",
+      "maxTries": 3,
+      "name": "Log the error",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "at": "={{ $now.toISO() }}",
+            "execution_url": "={{ $json.execution?.url ?? '' }}",
+            "message": "={{ ($json.execution?.error?.message ?? $json.trigger?.error?.message ?? 'no message').slice(0, 1000) }}",
+            "node": "={{ $json.execution?.lastNodeExecuted ?? $json.trigger?.error?.node?.name ?? 'unknown node' }}",
+            "workflow": "={{ $json.workflow?.name ?? 'unknown workflow' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "ops_errors",
+          "mode": "name",
+          "value": "ops_errors"
+        },
+        "operation": "insert",
+        "options": {},
+        "resource": "row"
+      },
+      "position": [
+        220,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "c0de0003-0000-4000-8000-000000000003",
+      "maxTries": 3,
+      "name": "Alert ops in Slack",
+      "parameters": {
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#ops-alerts"
+        },
+        "operation": "post",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        },
+        "resource": "message",
+        "select": "channel",
+        "text": "=:rotating_light: *{{ $('On workflow error').item.json.workflow?.name ?? 'A workflow' }}* failed at *{{ $('On workflow error').item.json.execution?.lastNodeExecuted ?? 'its trigger' }}*\n> {{ ($('On workflow error').item.json.execution?.error?.message ?? $('On workflow error').item.json.trigger?.error?.message ?? 'no message').slice(0, 300) }}\n{{ $('On workflow error').item.json.execution?.url ? '<' + $('On workflow error').item.json.execution.url + '|Open the failed run>' : '' }}"
+      },
+      "position": [
+        440,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "waitBetweenTries": 5000,
+      "webhookId": "1d0f57c3-35b0-4304-82b2-40bf9e188ed6"
+    },
+    {
+      "id": "c0de0003-0000-4000-8000-000000000004",
+      "name": "Note: why this order",
+      "parameters": {
+        "content": "## Creative desk: error alert\nCatches whatever the per-node error branches in intake and worker don't: a crash between nodes, a trigger failure, a node nobody wired.\n\n**Log first, then Slack.** If Slack is the thing that's down, the alert fails, but the row in `ops_errors` already holds workflow, node, message and the link to the failed run. The log step continues on failure so a storage problem never blocks the alert.",
+        "height": 200,
+        "width": 660
+      },
+      "position": [
+        0,
+        -240
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    }
+  ],
+  "pinData": null,
+  "settings": {
+    "availableInMCP": true,
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "vat_id": "EL999000099",
+  "supplier_name": "Olive Grove Catering",
+  "invoice_number": "LOAD-{{run}}-{{i}}",
+  "doc_type": "invoice",
+  "invoice_date": "{{today+0}}",
+  "due_date": null,
+  "currency": "EUR",
+  "subtotal": 100,
+  "vat": 24,
+  "vat_rate": 24,
+  "total": 124,
+  "deposit": null,
+  "amount_due": 124,
+  "iban": "GR6499900010000000000000009",
+  "reference": null,
+  "agreement_ref": null,
+  "source": "api"
+}

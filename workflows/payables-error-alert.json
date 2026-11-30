@@ -1,0 +1,140 @@
+{
+  "connections": {
+    "Log the error": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Queue the alert",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When a desk workflow fails": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Log the error",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "id": "F7JBUCwst7zJWWNd",
+  "name": "payables-error-alert",
+  "nodes": [
+    {
+      "id": "c1218f71-7dcf-4f74-88ef-11cf0c07fb77",
+      "name": "Note: error alert",
+      "parameters": {
+        "content": "## Payables desk: error alert\nEvery desk workflow names this one as its error workflow. It writes the failure to `ops_errors` and queues a message in the outbox, which the notifier sends to #ops-alerts. It has no Slack node of its own, so it can be published before Slack is connected.",
+        "height": 260,
+        "width": 640
+      },
+      "position": [
+        -700,
+        -360
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "85dcd029-5afa-4d40-811a-4e23b84e2d3a",
+      "name": "When a desk workflow fails",
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1
+    },
+    {
+      "id": "67dae9ef-8f3b-4506-8b55-f545b6ae82a5",
+      "maxTries": 3,
+      "name": "Log the error",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "at": "={{ $now.toISO() }}",
+            "execution_url": "={{ $json.execution?.url ?? '' }}",
+            "message": "={{ String($json.execution?.error?.message ?? 'no message').slice(0, 500) }}",
+            "node": "={{ $json.execution?.lastNodeExecuted ?? '' }}",
+            "workflow": "={{ $json.workflow?.name ?? 'unknown' }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "ops_errors",
+          "mode": "name",
+          "value": "ops_errors"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        300,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "7d5170c4-6e1f-4a06-827c-cedb2c01fa4b",
+      "maxTries": 3,
+      "name": "Queue the alert",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "attempts": 0,
+            "created_at": "={{ $now.toISO() }}",
+            "recipient": "={{ '#ops-alerts' }}",
+            "ref": "={{ 'error|' + ($('When a desk workflow fails').first().json.execution?.id ?? $now.toMillis()) }}",
+            "status": "={{ 'queued' }}",
+            "text": "={{ (e => 'Workflow ' + (e.workflow?.name ?? 'unknown') + ' failed at ' + (e.execution?.lastNodeExecuted ?? '?') + ': ' + String(e.execution?.error?.message ?? '').slice(0, 300) + ' ' + (e.execution?.url ?? ''))($('When a desk workflow fails').first().json) }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "pd_outbox",
+          "mode": "name",
+          "value": "pd_outbox"
+        },
+        "operation": "insert",
+        "resource": "row"
+      },
+      "position": [
+        600,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "waitBetweenTries": 1000
+    }
+  ],
+  "pinData": null,
+  "settings": {
+    "availableInMCP": true,
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": true,
+    "timezone": "Europe/Athens"
+  }
+}

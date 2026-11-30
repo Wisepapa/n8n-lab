@@ -1,0 +1,286 @@
+{
+  "name": "payables-notifier",
+  "nodes": [
+    {
+      "id": "08372d6a-3f93-4e25-82d2-3f6ef4d9956c",
+      "position": [
+        -700,
+        -360
+      ],
+      "name": "Note: notifier",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "width": 700,
+        "height": 240,
+        "content": "## Payables desk: notifier\nEvery other desk workflow writes messages to the `pd_outbox` table instead of calling Slack, so a Slack outage never stops an invoice or a run. This sends up to 20 queued messages a minute: a message for a person goes to #payables and names them; an alert addressed to a channel (such as #ops-alerts) goes to that channel. A failed send is retried on the next minute; after 5 tries it is marked failed (and stays in the table to replay). Needs the Slack credential, so it stays unpublished until the account owner approves connecting it."
+      }
+    },
+    {
+      "id": "3777bd5d-511a-44f7-85f2-e7e2a8055a6e",
+      "position": [
+        0,
+        0
+      ],
+      "name": "Every minute",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "25e353a5-e4a0-4fda-8d67-ae004c75355a",
+      "position": [
+        300,
+        0
+      ],
+      "name": "Claim queued messages",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "executeOnce": true,
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_outbox",
+          "cachedResultName": "pd_outbox"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "={{ 'queued' }}"
+            }
+          ]
+        },
+        "returnAll": false,
+        "limit": 20,
+        "orderBy": true,
+        "orderByColumn": "created_at",
+        "orderByDirection": "ASC"
+      }
+    },
+    {
+      "id": "0dc68fe2-611d-4eee-843f-5c9566915929",
+      "position": [
+        600,
+        0
+      ],
+      "name": "Pick the channel",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "parameters": {
+        "includeOtherFields": true,
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0d79ff6d-a3e3-405a-8f36-d4e10d3b5f58",
+              "name": "channel",
+              "type": "string",
+              "value": "={{ $json.recipient.startsWith('#') ? $json.recipient : '#payables' }}"
+            },
+            {
+              "id": "acc81b8c-3b48-4ac2-8d0f-2945cfad0df8",
+              "name": "slack_text",
+              "type": "string",
+              "value": "={{ $json.recipient.startsWith('#') ? $json.text : '*For ' + $json.recipient + ':* ' + $json.text }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "26a35c75-eac9-4174-8add-f13255f0144b",
+      "position": [
+        900,
+        0
+      ],
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $json.channel }}"
+        },
+        "text": "={{ $json.slack_text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      }
+    },
+    {
+      "id": "576a64f5-75eb-4dd8-84f4-4e7150629294",
+      "position": [
+        1200,
+        0
+      ],
+      "name": "Mark sent",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_outbox",
+          "cachedResultName": "pd_outbox"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Claim queued messages').item.json.id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "={{ 'sent' }}",
+            "sent_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "18ae37d1-7139-4002-86fc-709ac0dc7465",
+      "position": [
+        1200,
+        190
+      ],
+      "name": "Count failed send",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_outbox",
+          "cachedResultName": "pd_outbox"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Claim queued messages').item.json.id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "attempts": "={{ ($('Claim queued messages').item.json.attempts ?? 0) + 1 }}",
+            "status": "={{ ($('Claim queued messages').item.json.attempts ?? 0) + 1 >= 5 ? 'failed' : 'queued' }}",
+            "last_error": "={{ String($json.error?.message ?? $json.error ?? 'unknown error').slice(0, 500) }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every minute": {
+      "main": [
+        [
+          {
+            "node": "Claim queued messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim queued messages": {
+      "main": [
+        [
+          {
+            "node": "Pick the channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick the channel": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to Slack": {
+      "main": [
+        [
+          {
+            "node": "Mark sent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Count failed send",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Athens",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": true,
+    "errorWorkflow": "{{wf:payables-error-alert}}"
+  }
+}

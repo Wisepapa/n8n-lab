@@ -1,0 +1,265 @@
+{
+  "name": "payables-mock-bank",
+  "nodes": [
+    {
+      "id": "33476aa6-5ad5-4c52-80f5-4126444a9755",
+      "position": [
+        -700,
+        -360
+      ],
+      "name": "Note: this is a mock",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "width": 640,
+        "height": 260,
+        "content": "## MOCK BANK: payee-name check (VoP)\n**Not a real bank.** It stands in for the answer a payee's bank gives under the EU Instant Payments Regulation (Art. 5c): MATCH, CLOSE_MATCH (with the name on the account), NO_MATCH or NOT_POSSIBLE. Its account records are the `pd_mock_bank_accounts` table, which the tests fill. In production this call goes to the company's bank."
+      }
+    },
+    {
+      "id": "48e06114-d8ac-4481-8667-d9838b418f47",
+      "position": [
+        0,
+        0
+      ],
+      "name": "Receive VoP request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "webhookId": "b2cb64d1-7dff-4f05-8c47-075c210977eb",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pd-mock-bank-vop",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "{{cred:Payables desk key}}",
+          "name": "Payables desk key"
+        }
+      }
+    },
+    {
+      "id": "bb0112be-ae04-40d2-8efc-6a31fba59e76",
+      "position": [
+        300,
+        0
+      ],
+      "name": "Valid VoP request?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "b2e05422-68be-4cbf-8569-20cd59e9bdd9",
+              "leftValue": "={{ (() => { const s = String($json.body.iban ?? '').replace(/\\s+/g, '').toUpperCase(); if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$/.test(s)) return false; const r = (s.slice(4) + s.slice(0, 4)).split('').map(c => /[A-Z]/.test(c) ? String(c.charCodeAt(0) - 55) : c).join(''); return r.split('').reduce((m, d) => (m * 10 + Number(d)) % 97, 0) === 1; })() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "58d0a151-dc12-4d91-85b8-09e99481b46b",
+              "leftValue": "={{ typeof $json.body.name === 'string' && $json.body.name.trim().length >= 1 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ee4e258f-081e-41ba-8214-97342517f2ac",
+      "position": [
+        600,
+        0
+      ],
+      "name": "Look up account",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pd_mock_bank_accounts",
+          "cachedResultName": "pd_mock_bank_accounts"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "iban",
+              "condition": "eq",
+              "keyValue": "={{ String($('Receive VoP request').first().json.body.iban ?? '').replace(/\\s+/g, '').toUpperCase() }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1a8eced6-ec6b-4cd2-8ac5-60de8b66f66c",
+      "position": [
+        900,
+        0
+      ],
+      "name": "Compare names (mock)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Why Code: the name comparison needs a string distance (Levenshtein), which no native node has. This whole workflow is a MOCK of the payee bank's answer.\nconst req = $('Receive VoP request').first().json.body;\nconst acct = $input.first().json;\nconst norm = (s) => String(s ?? '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase()\n  .replace(/\\b(s\\.?a\\.?|gmbh|ltd|limited|ike|epe|inc|llc|bv|srl|sas)(?=\\s|$)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();\nconst lev = (a, b) => {\n  const row = Array.from({ length: b.length + 1 }, (_, j) => j);\n  for (let i = 1; i <= a.length; i++) {\n    let prev = row[0]; row[0] = i;\n    for (let j = 1; j <= b.length; j++) { const cur = row[j]; row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }\n  }\n  return row[b.length];\n};\nlet result = 'NOT_POSSIBLE';\nlet name = null;\nif (acct && acct.id) {\n  const a = norm(req.name), b = norm(acct.holder_name);\n  if (a === b) result = 'MATCH';\n  else if (lev(a, b) <= 2) { result = 'CLOSE_MATCH'; name = acct.holder_name; }\n  else result = 'NO_MATCH';\n}\nreturn [{ json: { result, name } }];"
+      }
+    },
+    {
+      "id": "0d232f75-38d9-4ece-8ed9-cd995387d851",
+      "position": [
+        1200,
+        0
+      ],
+      "name": "Reply with the answer",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ result: $json.result, name: $json.name, mock: true }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "4f38c811-33f8-49db-8472-8cf4f2e71c59",
+      "position": [
+        600,
+        190
+      ],
+      "name": "Reply 400 invalid VoP request",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'validation_error', expected: { iban: 'valid IBAN', name: 'string' } }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "f962b6e1-f043-459c-800e-2b426824224e",
+      "position": [
+        0,
+        190
+      ],
+      "name": "Reply 500 mock bank failed",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'internal_error' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receive VoP request": {
+      "main": [
+        [
+          {
+            "node": "Valid VoP request?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid VoP request?": {
+      "main": [
+        [
+          {
+            "node": "Look up account",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 400 invalid VoP request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Look up account": {
+      "main": [
+        [
+          {
+            "node": "Compare names (mock)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 500 mock bank failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare names (mock)": {
+      "main": [
+        [
+          {
+            "node": "Reply with the answer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply 500 mock bank failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Athens",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": true,
+    "errorWorkflow": "{{wf:payables-error-alert}}",
+    "saveDataSuccessExecution": "none"
+  }
+}

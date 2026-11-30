@@ -1,0 +1,8 @@
+{
+  "name": "n8n-lab-mcp",
+  "private": true,
+  "description": "Pinned n8n-mcp server (czlonkowski/n8n-mcp) for Claude Code",
+  "dependencies": {
+    "n8n-mcp": "2.104.2"
+  }
+}
